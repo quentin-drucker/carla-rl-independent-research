@@ -6,7 +6,7 @@ CSVs the analysis scripts already write, so rerun those first after new evaluati
     analyze_strategy.py    -> artifacts/figures/strategy_encounters.csv
     analyze_speed_sweep.py -> artifacts/figures/speed_sweep_eqroom.csv (variant _eqroom)
 Each PNG is drawn at the exact size of the slide panel it fills (figure + callouts 7.84 x 4.81 in, wide 12.21 x 5.13 in)
-on the panel color. Blue = learned policy (bar = mean of the seeds, dots = seeds), amber = the simple rule.
+on the panel color. Blue = learned policy (bar = mean of the seeds, dots = seeds), amber = the baseline rule.
 
 Usage (from src/): ../venv/Scripts/python.exe deck_figures.py
 Output: artifacts/figures/deck/*.png
@@ -110,12 +110,12 @@ def fig_progression(res):
             ("+ map fix (control)", seeds_pct(res, "+ map-gap fix (control)"), BLUE, False),
             ("+ left/right balanced", seeds_pct(res, "+ left-lane training (side-balanced)"), BLUE, True),
             ("+ brake-first rule", seeds_pct(res, "Side-balanced + brake-first"), BLUE, False),
-            ("Simple rule", [rule], AMBER, True)]
+            ("Baseline rule", [rule], AMBER, True)]
     fig, ax = new_fig(FIGURE)
     bar_rows(ax, rows)
     frame(ax)
     ax.axvline(rule, color=AMBER, lw=1.4, ls=(0, (4, 3)), zorder=3, alpha=0.8)
-    legend_line(fig, [(BLUE, "learned policy (bar = mean of 3 seeds, dots = seeds)"), (AMBER, "simple rule")])
+    legend_line(fig, [(BLUE, "learned policy (bar = mean of 3 seeds, dots = seeds)"), (AMBER, "baseline rule")])
     fig.subplots_adjust(left=0.30, right=0.89, top=0.88, bottom=0.10)
     save(fig, "deck_progression.png")
 
@@ -144,7 +144,7 @@ def fig_three_cars(res):
     ax.set_ylim(-0.6, (len(cars) - 1) * 2.6 + 1.1)
     ax.set_yticks(yt, yl, fontsize=13.5, fontweight="bold")
     frame(ax)
-    legend_line(fig, [(BLUE, "learned policy (3 seeds, same trained models)"), (AMBER, "simple rule")])
+    legend_line(fig, [(BLUE, "learned policy (3 seeds, same trained models)"), (AMBER, "baseline rule")])
     fig.subplots_adjust(left=0.27, right=0.89, top=0.88, bottom=0.10)
     save(fig, "deck_three_cars.png")
 
@@ -153,11 +153,11 @@ def fig_inputs(res):
     rows = [("All 14 calculated inputs", seeds_pct(res, "+ left-lane training (side-balanced)"), BLUE, True),
             ("Raw inputs (no prediction)", seeds_pct(res, "Side-balanced, raw inputs"), BLUE, False),
             ("No LiDAR inputs", seeds_pct(res, "Side-balanced, no LiDAR / hazard flag"), BLUE, False),
-            ("Simple rule", [pct(res[RULE]["-"])], AMBER, True)]
+            ("Baseline rule", [pct(res[RULE]["-"])], AMBER, True)]
     fig, ax = new_fig(FIGURE)
     bar_rows(ax, rows)
     frame(ax)
-    legend_line(fig, [(BLUE, "learned policy (bar = mean of 3 seeds, dots = seeds)"), (AMBER, "simple rule")])
+    legend_line(fig, [(BLUE, "learned policy (bar = mean of 3 seeds, dots = seeds)"), (AMBER, "baseline rule")])
     fig.subplots_adjust(left=0.33, right=0.89, top=0.88, bottom=0.10)
     save(fig, "deck_inputs.png")
 
@@ -170,7 +170,7 @@ def fig_by_town(res):
     for k, (ax, town) in enumerate(zip(axes, TOWNS)):
         ax.set_facecolor(PANEL)
         rows = [(short, seeds_pct(res, lab, [town]), BLUE, strong) for short, lab, strong in labels]
-        rows.append(("Simple rule", [pct(res[RULE]["-"], [town])], AMBER, True))
+        rows.append(("Baseline rule", [pct(res[RULE]["-"], [town])], AMBER, True))
         bar_rows(ax, rows, label_size=12.5)
         frame(ax)
         ax.set_xticks([0, 50, 100], ["0", "50%", "100%"])
@@ -179,7 +179,7 @@ def fig_by_town(res):
         ax.text(0, 1.155, name, transform=ax.transAxes, fontsize=14, fontweight="bold", color=INK)
         ax.text(0, 1.06, f"{note}  ·  {enc} pedestrians", transform=ax.transAxes, fontsize=11.5, color=MUTED)
         ax.tick_params(axis="y", labelleft=k == 0)
-    legend_line(fig, [(BLUE, "learned policy (bar = mean of 3 seeds, dots = seeds)"), (AMBER, "simple rule")], y=0.955, x=0.01)
+    legend_line(fig, [(BLUE, "learned policy (bar = mean of 3 seeds, dots = seeds)"), (AMBER, "baseline rule")], y=0.955, x=0.01)
     fig.subplots_adjust(left=0.155, right=0.955, top=0.76, bottom=0.08, wspace=0.26)
     save(fig, "deck_by_town.png")
 

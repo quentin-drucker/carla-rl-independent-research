@@ -39,10 +39,9 @@ def safe_pct(rows):
     return 100.0 * sum(r["ego_safe_success"] == "True" for r in rows) / len(rows)
 
 
-def title(fig, text, sub=None):
-    fig.text(0.02, 0.955, text, fontsize=15, fontweight="bold", color=INK, va="center")
-    if sub:
-        fig.text(0.02, 0.895, sub, fontsize=11.5, color=MUTED, va="center")
+def title(fig, text):
+    """What the chart shows (the slide title carries the message)."""
+    fig.text(0.02, 0.955, text, fontsize=13.5, fontweight="bold", color=INK, va="center")
 
 
 def fig_safety(enc):
@@ -54,11 +53,10 @@ def fig_safety(enc):
     fig, ax = new_fig(FIGURE)
     bar_rows(ax, rows)
     frame(ax)
-    title(fig, "Steering keeps far more people safe than braking alone",
-          f"Realistic car  ·  {len(d['rule'])} new pedestrian encounters  ·  % handled safely")
+    title(fig, f"% of {len(d['rule'])} new encounters handled safely, realistic car")
     legend_line(fig, [(BLUE, "learned policy (bar = mean of 7 seeds, dots = seeds)"), (AMBER, "baseline rule"),
-                      (GREY, "brake only")], y=0.83)
-    fig.subplots_adjust(left=0.30, right=0.89, top=0.76, bottom=0.10)
+                      (GREY, "brake only")], y=0.885)
+    fig.subplots_adjust(left=0.30, right=0.89, top=0.82, bottom=0.10)
     save(fig, "final_safety.png")
 
 
@@ -89,10 +87,9 @@ def fig_dev_vs_new(enc, res):
     ax.set_ylim(-0.6, (len(groups) - 1) * 2.6 + 1.1)
     ax.set_yticks([])
     frame(ax)
-    title(fig, "On new encounters, the learned policy's lead disappears",
-          "Same 3 trained models, same rule, same realistic car  ·  % handled safely")
-    legend_line(fig, [(BLUE, "learned policy (bar = mean of 3 seeds, dots = seeds)"), (AMBER, "baseline rule")], y=0.83)
-    fig.subplots_adjust(left=0.33, right=0.89, top=0.76, bottom=0.10)
+    title(fig, "% handled safely, realistic car: development vs new encounters")
+    legend_line(fig, [(BLUE, "learned policy (bar = mean of 3 seeds, dots = seeds)"), (AMBER, "baseline rule")], y=0.885)
+    fig.subplots_adjust(left=0.33, right=0.89, top=0.82, bottom=0.10)
     save(fig, "final_dev_vs_new.png")
 
 
@@ -117,11 +114,10 @@ def fig_two_cars(enc):
     for s in ax.spines.values():
         s.set_visible(False)
     ax.tick_params(length=0)
-    title(fig, "Every driver does far worse on the realistic car",
-          f"Same {len(enc['real']['rule'])} new encounters, same trained models  ·  % handled safely")
+    title(fig, f"% of {len(enc['real']['rule'])} new encounters handled safely, by car")
     legend_line(fig, [(BLUE, "learned policy (line = mean of 7 seeds, dots = seeds)"), (AMBER, "baseline rule"),
-                      (GREY, "brake only")], y=0.83)
-    fig.subplots_adjust(left=0.10, right=0.97, top=0.76, bottom=0.09)
+                      (GREY, "brake only")], y=0.885)
+    fig.subplots_adjust(left=0.10, right=0.97, top=0.82, bottom=0.09)
     save(fig, "final_two_cars.png")
 
 
@@ -135,8 +131,7 @@ def fig_warning(enc):
     fig, ax = new_fig(FIGURE)
     x = np.arange(3)
     seeds = np.array([by_bin(s) for s in SEEDS])
-    for name, vals, color in (("Learned policy", seeds.mean(axis=0), BLUE), ("Baseline rule", by_bin("rule"), AMBER),
-                              ("Brake only", by_bin("brake"), GREY)):
+    for name, vals, color in (("Learned policy", seeds.mean(axis=0), BLUE), ("Baseline rule", by_bin("rule"), AMBER)):
         ax.plot(x, vals, color=color, lw=3, marker="o", ms=10, mec=PANEL, mew=2, zorder=3)
         # selective labels: every driver at the short end and at the long end (with its name); the middle reads off the grid
         ax.text(-0.09, vals[0], f"{vals[0]:.0f}%", ha="right", va="center", fontsize=12.5, fontweight="bold", color=INK)
@@ -154,11 +149,9 @@ def fig_warning(enc):
         s.set_visible(False)
     ax.tick_params(length=0)
     ax.tick_params(axis="x", pad=10)
-    title(fig, "With the least warning, the learned policy does best",
-          "Realistic car  ·  new encounters grouped by warning time  ·  % handled safely")
-    legend_line(fig, [(BLUE, "learned policy (line = mean of 7 seeds, dots = seeds)"), (AMBER, "baseline rule"),
-                      (GREY, "brake only")], y=0.83)
-    fig.subplots_adjust(left=0.09, right=0.97, top=0.76, bottom=0.21)
+    title(fig, "% handled safely by warning time, realistic car")
+    legend_line(fig, [(BLUE, "learned policy (line = mean of 7 seeds, dots = seeds)"), (AMBER, "baseline rule")], y=0.885)
+    fig.subplots_adjust(left=0.09, right=0.97, top=0.82, bottom=0.21)
     save(fig, "final_warning_time.png")
     return seeds.mean(axis=0), by_bin("rule"), by_bin("brake"), cuts
 
@@ -197,10 +190,9 @@ def fig_comfort(enc):
         ax.axhline(0, color=GRID, lw=1)
         ax.tick_params(length=0)
         ax.set_title(f"{name}\n({unit}, lower = smoother)", fontsize=11.5, color=MUTED, pad=8)
-    title(fig, "Same sideways force, but smoother: lower jerk and braking",
-          "Realistic car  ·  medians on encounters both handled safely")
-    legend_line(fig, [(BLUE, "learned policy (bar = mean of 7 seeds, dots = seeds)"), (AMBER, "baseline rule")], y=0.83)
-    fig.subplots_adjust(left=0.03, right=0.97, top=0.66, bottom=0.09, wspace=0.25)
+    title(fig, "Comfort on encounters both handled safely, realistic car (medians)")
+    legend_line(fig, [(BLUE, "learned policy (bar = mean of 7 seeds, dots = seeds)"), (AMBER, "baseline rule")], y=0.885)
+    fig.subplots_adjust(left=0.03, right=0.97, top=0.72, bottom=0.09, wspace=0.25)
     save(fig, "final_comfort.png")
     return out
 

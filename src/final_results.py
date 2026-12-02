@@ -24,6 +24,10 @@ OUT_DIR = CIRCUIT_DIR / "w12_heldout"
 NAME = re.compile(r"^(real|carla)_(Town\w+?)_p(\d+)_(\w+?)(_rerun)?\.log$")
 SEEDS = [f"s{i}" for i in range(1, 8)]
 DRIVER_ORDER = ["brake", "brake100", "rule", *SEEDS]
+# Data-quality rule (added 2026-12-02, after the Town02 p5 hz0 walker was found pinned against a fence; judged on the
+# pedestrian's motion only, never on outcomes): a WALKING pedestrian that moves less than BLOCK_MIN_M in its first
+# BLOCK_WINDOW_S after onset (a free walker moves ~2.1 m) was blocked by scenery -> no real hazard -> encounter excluded.
+BLOCK_WINDOW_S, BLOCK_MIN_M = 1.5, 0.75
 COMFORT = ["max_abs_lateral_accel_mps2", "max_abs_jerk_normal_speed_mps3", "peak_decel_normal_speed_mps2",
            "tire_stress_peak_mps2", "tire_stress_integral_mps", "min_clearance_m"]
 
@@ -41,10 +45,29 @@ def load_run(log_path):
     n_safe = sum(r["ego_safe_success"] == "True" for r in rows)
     assert n_safe == int(summary[-1][2]), f"{log_path.name}: hazards.csv {n_safe} safe vs SUMMARY {summary[-1][2]}"
     for r in rows:
-        m = json.loads((run_dir / f"hz_{int(r['hazard']):02d}" / "metrics.json").read_text())
+        hz_dir = run_dir / f"hz_{int(r['hazard']):02d}"
+        m = json.loads((hz_dir / "metrics.json").read_text())
         r.update({k: m.get(k) for k in COMFORT})
         r["stuck_stop"] = "(stuck:" in text  # a skipped pedestrian (could not spawn) is not a stop
+        r["walker_moved_m"] = walker_moved_m(hz_dir / "trace.csv", m.get("first_contact_time_s"))
     return rows
+
+
+def walker_moved_m(trace_path, first_contact_s):
+    """How far the pedestrian moved in its first 1.5 s after onset (scaled to 1.5 s if a contact comes sooner)."""
+    with open(trace_path, newline="") as f:
+        rows = list(csv.DictReader(f))
+    onset = next((r for r in rows if r.get("event_marker") == "onset"), None)
+    if onset is None:
+        return None
+    t0 = float(onset["sim_time_s"])
+    span = BLOCK_WINDOW_S if first_contact_s is None else min(BLOCK_WINDOW_S, first_contact_s)
+    win = [r for r in rows if 0.0 <= float(r["sim_time_s"]) - t0 <= span]
+    if len(win) < 2 or span <= 0:
+        return None
+    d = ((float(win[-1]["pedestrian_x_m"]) - float(win[0]["pedestrian_x_m"])) ** 2
+         + (float(win[-1]["pedestrian_y_m"]) - float(win[0]["pedestrian_y_m"])) ** 2) ** 0.5
+    return d * BLOCK_WINDOW_S / span
 
 
 def load_all():
@@ -64,16 +87,23 @@ def load_all():
 
 
 def encounters(runs):
-    """{car: {driver: {(town, plan, hazard): row}}}; asserts every driver met the same pedestrians."""
+    """({car: {driver: {(town, plan, hazard): row}}}, excluded); asserts every driver met the same pedestrians.
+    Encounters whose walking pedestrian was blocked (the most any driver saw it move < BLOCK_MIN_M) are left out."""
     out = defaultdict(lambda: defaultdict(dict))
-    plan_of = {}
+    plan_of, moved = {}, defaultdict(float)
     for (car, town, plan, driver), rows in runs.items():
         for r in rows:
             enc = (town, plan, int(r["hazard"]))
             ident = (r["walker"], r["ttc_s"], r["route_m"])
             assert plan_of.setdefault((car, enc), ident) == ident, f"{car} {enc}: drivers saw different hazards"
             out[car][driver][enc] = r
-    return out
+            moved[(car, enc)] = max(moved[(car, enc)], r["walker_moved_m"] or 0.0)
+    excluded = sorted((car, enc, round(moved[(car, enc)], 2)) for (car, enc), ident in plan_of.items()
+                      if ident[0] != "stationary" and moved[(car, enc)] < BLOCK_MIN_M)
+    for car, enc, _ in excluded:
+        for drivers in out[car].values():
+            drivers.pop(enc, None)
+    return out, excluded
 
 
 def safe(r):
@@ -168,7 +198,9 @@ def determinism():
 
 def main():
     runs = load_all()
-    enc = encounters(runs)
+    enc, excluded = encounters(runs)
+    print(f"excluded (walking pedestrian blocked, moved < {BLOCK_MIN_M} m in {BLOCK_WINDOW_S} s): "
+          + (", ".join(f"{c} {e[0]} p{e[1]} hz{e[2]} ({m} m)" for c, e, m in excluded) or "none"))
     with open(OUT_DIR / "final_encounters.csv", "w", newline="") as f:
         w = None
         for car, drivers in enc.items():

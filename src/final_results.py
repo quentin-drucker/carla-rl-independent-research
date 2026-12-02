@@ -40,10 +40,10 @@ def load_run(log_path):
         rows = list(csv.DictReader(f))
     n_safe = sum(r["ego_safe_success"] == "True" for r in rows)
     assert n_safe == int(summary[-1][2]), f"{log_path.name}: hazards.csv {n_safe} safe vs SUMMARY {summary[-1][2]}"
-    for i, r in enumerate(rows):
-        m = json.loads((run_dir / f"hz_{i:02d}" / "metrics.json").read_text())
+    for r in rows:
+        m = json.loads((run_dir / f"hz_{int(r['hazard']):02d}" / "metrics.json").read_text())
         r.update({k: m.get(k) for k in COMFORT})
-        r["planned_hazards"] = int(summary[-1][1])
+        r["stuck_stop"] = "(stuck:" in text  # a skipped pedestrian (could not spawn) is not a stop
     return rows
 
 
@@ -146,8 +146,8 @@ def main():
                     if f.tell() == 0:
                         w.writeheader()
                     w.writerow(row)
-    stuck = sorted(f"{k[0]}_{k[1]}_p{k[2]}_{k[3]}" for k, rows in runs.items() if len(rows) < rows[0]["planned_hazards"])
-    print(f"{len(runs)} finished runs; stopped early (fewer hazards than planned): {stuck or 'none'}")
+    stuck = sorted(f"{k[0]}_{k[1]}_p{k[2]}_{k[3]}" for k, rows in runs.items() if rows[0]["stuck_stop"])
+    print(f"{len(runs)} finished runs; stopped early (stuck 60 s, after any rerun): {stuck or 'none'}")
     print(report(enc))
 
 

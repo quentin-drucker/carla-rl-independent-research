@@ -130,7 +130,40 @@ def report(enc):
                              f"{med['max_abs_jerk_normal_speed_mps3']:.0f} m/s^3 | braking "
                              f"{med['peak_decel_normal_speed_mps2'] / 9.81:.2f} g | tire stress peak "
                              f"{med['tire_stress_peak_mps2'] / 9.81:.2f} g | clearance {med['min_clearance_m']:.2f} m")
+        # Comfort pairwise: each seed vs the rule on the encounters BOTH handled safely (bigger n than all-safe)
+        if "rule" in drivers:
+            lines.append("  comfort pairwise vs rule, encounters both safe (median seed / median rule; seed lower in k of n):")
+            for s in seeds:
+                both = [e for e in drivers[s].keys() & drivers["rule"].keys()
+                        if safe(drivers[s][e]) and safe(drivers["rule"][e])]
+                if not both:
+                    continue
+                parts = []
+                for k, label, scale in (("max_abs_jerk_normal_speed_mps3", "jerk", 1), ("max_abs_lateral_accel_mps2", "sideways g", 9.81),
+                                        ("peak_decel_normal_speed_mps2", "braking g", 9.81), ("tire_stress_peak_mps2", "tire g", 9.81)):
+                    a = [abs(float(drivers[s][e][k])) for e in both]
+                    b = [abs(float(drivers["rule"][e][k])) for e in both]
+                    lower = sum(x < y for x, y in zip(a, b))
+                    parts.append(f"{label} {statistics.median(a) / scale:.2f}/{statistics.median(b) / scale:.2f} ({lower}/{len(both)})")
+                lines.append(f"    {s} n={len(both):2d}: " + " | ".join(parts))
     return "\n".join(lines)
+
+
+def determinism():
+    """Compare the determinism/ reruns with the main runs, encounter by encounter."""
+    out = []
+    for log in sorted((OUT_DIR / "determinism").glob("*.log")):
+        again, first = load_run(log), load_run(OUT_DIR / log.name)
+        if again is None or first is None:
+            continue
+        diffs = [(a["hazard"], a["outcome_v4"], b["outcome_v4"], a["min_clearance_m"][:6], b["min_clearance_m"][:6])
+                 for a, b in zip(first, again)
+                 if (a["outcome_v4"], a["ego_safe_success"]) != (b["outcome_v4"], b["ego_safe_success"])]
+        same = len(first) == len(again) and not diffs
+        clear = max(abs(float(a["min_clearance_m"]) - float(b["min_clearance_m"])) for a, b in zip(first, again))
+        out.append(f"  {log.stem}: {'SAME outcomes' if same else 'DIFFERENT ' + str(diffs)} "
+                   f"({len(first)} vs {len(again)} encounters; max clearance difference {clear:.3f} m)")
+    return "determinism check:\n" + ("\n".join(out) or "  (no reruns yet)")
 
 
 def main():
@@ -148,6 +181,7 @@ def main():
                     w.writerow(row)
     stuck = sorted(f"{k[0]}_{k[1]}_p{k[2]}_{k[3]}" for k, rows in runs.items() if rows[0]["stuck_stop"])
     print(f"{len(runs)} finished runs; stopped early (stuck 60 s, after any rerun): {stuck or 'none'}")
+    print(determinism())
     print(report(enc))
 
 

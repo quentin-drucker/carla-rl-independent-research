@@ -1,0 +1,155 @@
+"""Final held-out results (docs/final_results_analysis_plan.md): one table of every encounter + the planned numbers.
+
+Reads artifacts/runs/circuit/w12_heldout/ (logs named {car}_{town}_p{plan}_{driver}.log; a stuck run's
+{..}_rerun.log is used when it reached more hazards). Works on partial data: drivers missing runs are shown with their n.
+Writes artifacts/runs/circuit/w12_heldout/final_encounters.csv and prints:
+  RQ1 % safe per driver (realistic car), learned = mean and range of the seeds; paired McNemar vs brake only and vs rule
+  RQ2 % safe per driver on both cars
+  RQ3 % safe by warning-time tertile (realistic car)
+  Comfort: medians on encounters every steering driver (rule + learned seeds) handled safely
+Usage (from src/): python final_results.py
+"""
+import csv
+import json
+import re
+import statistics
+from collections import defaultdict
+from pathlib import Path
+
+from analyze_controller_comparison import mcnemar_exact_p
+from project_paths import ARTIFACTS_DIR
+
+CIRCUIT_DIR = ARTIFACTS_DIR / "runs" / "circuit"
+OUT_DIR = CIRCUIT_DIR / "w12_heldout"
+NAME = re.compile(r"^(real|carla)_(Town\w+?)_p(\d+)_(\w+?)(_rerun)?\.log$")
+SEEDS = [f"s{i}" for i in range(1, 8)]
+DRIVER_ORDER = ["brake", "brake100", "rule", *SEEDS]
+COMFORT = ["max_abs_lateral_accel_mps2", "max_abs_jerk_normal_speed_mps3", "peak_decel_normal_speed_mps2",
+           "tire_stress_peak_mps2", "tire_stress_integral_mps", "min_clearance_m"]
+
+
+def load_run(log_path):
+    """Encounter rows of one finished run (hazards.csv + each hazard's metrics.json), or None if unfinished."""
+    text = log_path.read_text(errors="replace")
+    summary = re.findall(r"SUMMARY: (\d+)/(\d+) hazards.*?safe \(v4\) (\d+)", text)
+    run = re.findall(r"evidence: .*[\\/](\S+)", text)
+    if not summary or not run:
+        return None
+    run_dir = CIRCUIT_DIR / run[-1].strip()
+    with open(run_dir / "hazards.csv", newline="") as f:
+        rows = list(csv.DictReader(f))
+    n_safe = sum(r["ego_safe_success"] == "True" for r in rows)
+    assert n_safe == int(summary[-1][2]), f"{log_path.name}: hazards.csv {n_safe} safe vs SUMMARY {summary[-1][2]}"
+    for i, r in enumerate(rows):
+        m = json.loads((run_dir / f"hz_{i:02d}" / "metrics.json").read_text())
+        r.update({k: m.get(k) for k in COMFORT})
+        r["planned_hazards"] = int(summary[-1][1])
+    return rows
+
+
+def load_all():
+    """{(car, town, plan, driver): rows}, preferring a rerun that reached more hazards."""
+    runs = {}
+    for log in sorted(OUT_DIR.glob("*.log")):
+        m = NAME.match(log.name)
+        if not m:
+            continue
+        rows = load_run(log)
+        if rows is None:
+            continue
+        key = (m[1], m[2], int(m[3]), m[4])
+        if key not in runs or len(rows) > len(runs[key]):
+            runs[key] = rows
+    return runs
+
+
+def encounters(runs):
+    """{car: {driver: {(town, plan, hazard): row}}}; asserts every driver met the same pedestrians."""
+    out = defaultdict(lambda: defaultdict(dict))
+    plan_of = {}
+    for (car, town, plan, driver), rows in runs.items():
+        for r in rows:
+            enc = (town, plan, int(r["hazard"]))
+            ident = (r["walker"], r["ttc_s"], r["route_m"])
+            assert plan_of.setdefault((car, enc), ident) == ident, f"{car} {enc}: drivers saw different hazards"
+            out[car][driver][enc] = r
+    return out
+
+
+def safe(r):
+    return r["ego_safe_success"] == "True"
+
+
+def pct(rows):
+    return 100.0 * sum(map(safe, rows)) / len(rows) if rows else float("nan")
+
+
+def report(enc):
+    lines = []
+    for car in ("real", "carla"):
+        if car not in enc:
+            continue
+        drivers = enc[car]
+        lines.append(f"\n=== {car} car: % safe (n encounters) ===")
+        for d in [d for d in DRIVER_ORDER if d in drivers]:
+            rows = list(drivers[d].values())
+            lines.append(f"  {d:9s} {pct(rows):5.1f}%  ({sum(map(safe, rows))}/{len(rows)})")
+        seeds = [d for d in SEEDS if d in drivers]
+        if seeds:
+            vals = [pct(list(drivers[s].values())) for s in seeds]
+            lines.append(f"  learned  mean {statistics.mean(vals):5.1f}%  range {min(vals):.1f}-{max(vals):.1f}  ({len(seeds)} seeds)")
+        for base in ("brake", "rule"):
+            if base not in drivers:
+                continue
+            for s in seeds:
+                common = drivers[s].keys() & drivers[base].keys()
+                b = sum(safe(drivers[s][e]) and not safe(drivers[base][e]) for e in common)
+                c = sum(safe(drivers[base][e]) and not safe(drivers[s][e]) for e in common)
+                lines.append(f"  {s} vs {base:5s}: saves {b:2d} it misses, misses {c:2d} it saves "
+                             f"(n={len(common)}, McNemar p={mcnemar_exact_p(b, c):.3g})")
+        # RQ3: warning-time tertiles from ttc alone (every driver shares the encounter's ttc)
+        ttc = sorted({e: float(r["ttc_s"]) for d in drivers.values() for e, r in d.items()}.values())
+        if len(ttc) >= 3:
+            cuts = (ttc[len(ttc) // 3], ttc[2 * len(ttc) // 3])
+            bins = (f"< {cuts[0]:.2f} s", f"{cuts[0]:.2f}-{cuts[1]:.2f} s", f">= {cuts[1]:.2f} s")
+            which = lambda r: 0 if float(r["ttc_s"]) < cuts[0] else 1 if float(r["ttc_s"]) < cuts[1] else 2
+            lines.append(f"  warning-time bins: {bins}")
+            for d in [d for d in DRIVER_ORDER if d in drivers]:
+                per = [[r for r in drivers[d].values() if which(r) == i] for i in range(3)]
+                lines.append(f"    {d:9s} " + "  ".join(f"{pct(p):5.1f}% (n={len(p)})" for p in per))
+        # Comfort on encounters every steering driver handled safely
+        steer = [d for d in ["rule", *seeds] if d in drivers]
+        if steer:
+            common = set.intersection(*(set(drivers[d]) for d in steer))
+            all_safe = [e for e in common if all(safe(drivers[d][e]) for d in steer)]
+            lines.append(f"  comfort, {len(all_safe)} encounters safe for all of {steer} (medians):")
+            for d in steer:
+                med = {k: statistics.median(abs(float(drivers[d][e][k])) for e in all_safe) if all_safe else float("nan")
+                       for k in COMFORT}
+                lines.append(f"    {d:5s} sideways {med['max_abs_lateral_accel_mps2'] / 9.81:.2f} g | jerk "
+                             f"{med['max_abs_jerk_normal_speed_mps3']:.0f} m/s^3 | braking "
+                             f"{med['peak_decel_normal_speed_mps2'] / 9.81:.2f} g | tire stress peak "
+                             f"{med['tire_stress_peak_mps2'] / 9.81:.2f} g | clearance {med['min_clearance_m']:.2f} m")
+    return "\n".join(lines)
+
+
+def main():
+    runs = load_all()
+    enc = encounters(runs)
+    with open(OUT_DIR / "final_encounters.csv", "w", newline="") as f:
+        w = None
+        for car, drivers in enc.items():
+            for d, es in drivers.items():
+                for (town, plan, hz), r in sorted(es.items()):
+                    row = {"car": car, "driver": d, "town": town, "plan": plan, **r}
+                    w = w or csv.DictWriter(f, fieldnames=list(row))
+                    if f.tell() == 0:
+                        w.writeheader()
+                    w.writerow(row)
+    stuck = sorted(f"{k[0]}_{k[1]}_p{k[2]}_{k[3]}" for k, rows in runs.items() if len(rows) < rows[0]["planned_hazards"])
+    print(f"{len(runs)} finished runs; stopped early (fewer hazards than planned): {stuck or 'none'}")
+    print(report(enc))
+
+
+if __name__ == "__main__":
+    main()

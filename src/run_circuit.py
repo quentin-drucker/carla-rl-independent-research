@@ -82,8 +82,9 @@ def _parse_args(argv=None):
     p.add_argument("--port", type=int, default=2000, help="CARLA RPC port (a second server runs a second job)")
     p.add_argument("--record", metavar="MP4", help="save a video with a who-is-driving label "
                                                    "(needs: pip install imageio-ffmpeg); works off-screen")
-    p.add_argument("--record-view", choices=("auto", "chase", "top", "side"), default="auto",
-                   help="camera for --record; auto = chase while cruising, easing to a drone view during each hazard")
+    p.add_argument("--record-view", choices=("auto", "chase", "high", "top", "side"), default="auto",
+                   help="camera for --record; auto = chase while cruising, easing to a drone view during each hazard; "
+                        "high = one fixed raised view over the car (the road ahead clears the car's roof)")
     p.add_argument("--record-full", action="store_true",
                    help="--record the whole drive (default: highlights = the opening cruise, then each hazard "
                         "from ~6 s before it until 1.5 s after the encounter ends)")
@@ -104,6 +105,8 @@ def _parse_args(argv=None):
                         "stops after the last of them (a recording run, not an evaluation)")
     p.add_argument("--sun-altitude", type=float, metavar="DEG",
                    help="with --record: sun height above the horizon (default: CARLA's ClearNoon); ~30 = late afternoon")
+    p.add_argument("--record-every-tick", action="store_true",
+                   help="with --record: write every sim tick (50 fps instead of 25) so clips can be slowed down smoothly")
     p.add_argument("--no-bloom", action="store_true",
                    help="with --record: turn off the camera's bloom and lens flare (debug lines stop glowing)")
     args = p.parse_args(argv)
@@ -278,9 +281,10 @@ def main(argv=None):
             from spectator import SpectatorController
             spec = SpectatorController(env._world, env._vehicle, debug_draw=False)
         if args.record:
-            video = _VideoRecorder(env._world, env._vehicle, args.record, fps=1.0 / (FIXED_DT * _VideoRecorder.EVERY),
-                                   dt=FIXED_DT, view="chase" if args.record_view == "auto" else args.record_view,
-                                   sun_altitude=args.sun_altitude, bloom=not args.no_bloom)
+            video = _VideoRecorder(env._world, env._vehicle, args.record, dt=FIXED_DT,
+                                   view="chase" if args.record_view == "auto" else args.record_view,
+                                   sun_altitude=args.sun_altitude, bloom=not args.no_bloom,
+                                   every=1 if args.record_every_tick else 2)
             # highlights: the opening cruise, then each hazard (with --record-hazards: only those hazards)
             tail_until = 0 if args.record_hazards else int(INTRO_S / FIXED_DT)
         wanted = lambda h: not args.record_hazards or h in args.record_hazards
@@ -309,7 +313,7 @@ def main(argv=None):
                 if info["triggered"] and wanted(hz):
                     tail_until = info["tick"] + int(TAIL_S / FIXED_DT)
                     if not onset_marked:
-                        print(f"[video] hazard {hz} onset at {video.frames * _VideoRecorder.EVERY * FIXED_DT:.2f} s "
+                        print(f"[video] hazard {hz} onset at {video.frames * video.every * FIXED_DT:.2f} s "
                               f"of the video", flush=True)
                 lead = (hz < len(plan) and wanted(hz)
                         and plan[hz][0] - route_s[route_i] < LEAD_S * args.mph * 0.44704)
@@ -393,22 +397,24 @@ def _video_label(info, action, hz, plan, max_brake=None):
 
 
 class _VideoRecorder:
-    """--record: one free camera that follows the ego and eases between poses (no hard cuts); every EVERY-th tick of
+    """--record: one free camera that follows the ego and eases between poses (no hard cuts); every `every`-th tick of
     a highlight goes to an MP4 with a label bar on top. The camera only renders (sync mode, one image per tick).
     Poses (car frame: x forward, y right, z up; pitch; yaw relative to the car): chase = low and nearly level, so
-    the road ahead is visible; top = a "drone" view from behind and above (pedestrian and both sides of the road
+    the road ahead is visible; high = raised and fixed, so a pedestrian ahead is never hidden by the car;
+    top = a "drone" view from behind and above (pedestrian and both sides of the road
     in frame); side = from the car's left. The pose blends with time constant BLEND_S and the camera's heading
     follows the car's with YAW_S, so view changes and turns are smooth. The drone pose is skipped (chase instead)
     while a ray from the car's roof to its spot hits anything, e.g. under an overpass.
     Recording sets clear midday weather: the scenario's sunset preset is too dark to see.
     On-screen debug markers are the env's own: red->green line = the pedestrian's scripted path, pink dot = the
     point the car steers toward, cyan dot = lane center while the car is offset from it."""
-    W, H, EVERY = 1280, 720, 2
-    POSES = {"chase": (-6.5, 0.0, 2.4, -6.0, 0.0), "top": (-10.0, 0.0, 8.5, -28.0, 0.0),
+    W, H = 1280, 720
+    POSES = {"chase": (-6.5, 0.0, 2.4, -6.0, 0.0), "high": (-9.0, 0.0, 5.5, -20.0, 0.0),
+             "top": (-10.0, 0.0, 8.5, -28.0, 0.0),
              "side": (1.0, -9.0, 2.2, -6.0, 90.0)}  # x, y, z (m), pitch, relative yaw (deg)
     BLEND_S, YAW_S = 0.8, 0.3
 
-    def __init__(self, world, vehicle, path, fps, dt, view="chase", sun_altitude=None, bloom=True):
+    def __init__(self, world, vehicle, path, dt, view="chase", sun_altitude=None, bloom=True, every=2):
         import queue
 
         import carla
@@ -426,7 +432,7 @@ class _VideoRecorder:
         if sun_altitude is not None:
             weather.sun_altitude_angle = sun_altitude
         world.set_weather(weather)
-        self.frames = 0  # frames written so far (for cutting clips)
+        self.frames, self.every = 0, every  # frames written so far (for cutting clips); write every N-th tick
         self._pose, self._yaw = list(self.POSES[view]), vehicle.get_transform().rotation.yaw
         self._a_pose, self._a_yaw = 1.0 - math.exp(-dt / self.BLEND_S), 1.0 - math.exp(-dt / self.YAW_S)
         self._cam = world.spawn_actor(bp, self._transform())
@@ -436,7 +442,7 @@ class _VideoRecorder:
             self._font = ImageFont.truetype("arial.ttf", 26)
         except OSError:
             self._font = ImageFont.load_default()
-        self._writer = imageio_ffmpeg.write_frames(path, (self.W, self.H), fps=fps, quality=None, macro_block_size=8,
+        self._writer = imageio_ffmpeg.write_frames(path, (self.W, self.H), fps=1.0 / (dt * every), quality=None, macro_block_size=8,
                                                    output_params=["-crf", "23", "-preset", "veryfast"])
         self._writer.send(None)
 
@@ -464,7 +470,7 @@ class _VideoRecorder:
                 img = self._q.get_nowait()
         except self._Empty:
             pass
-        if img is not None and write and tick % self.EVERY == 0:
+        if img is not None and write and tick % self.every == 0:
             rgb = np.frombuffer(img.raw_data, dtype=np.uint8).reshape(self.H, self.W, 4)[:, :, 2::-1]
             pic = Image.fromarray(np.ascontiguousarray(rgb))
             draw = ImageDraw.Draw(pic)
@@ -473,7 +479,7 @@ class _VideoRecorder:
             self._writer.send(np.asarray(pic))
             self.frames += 1
         target = self.POSES[view]
-        if view == "top" and self._blocked(target):  # under an overpass the drone would be inside it: stay low
+        if view in ("high", "top") and self._blocked(target):  # under an overpass the drone would be inside it: stay low
             target = self.POSES["chase"]
         self._pose = [p + self._a_pose * (t - p) for p, t in zip(self._pose, target)]
         turn = (self._vehicle.get_transform().rotation.yaw - self._yaw + 180.0) % 360.0 - 180.0

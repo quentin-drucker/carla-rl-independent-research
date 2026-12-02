@@ -99,6 +99,13 @@ def _parse_args(argv=None):
                    help="realistic car: tire grip of every wheel (default: the model's training setting, else CARLA's)")
     p.add_argument("--keep-markers", action="store_true",
                    help="with --record: keep the pedestrian-path and steering-target markers (default: off when recording)")
+    p.add_argument("--record-hazards", type=int, nargs="+", metavar="ID",
+                   help="with --record: only these hazards (ids as in hazards.csv, from 0), no opening cruise; the run "
+                        "stops after the last of them (a recording run, not an evaluation)")
+    p.add_argument("--sun-altitude", type=float, metavar="DEG",
+                   help="with --record: sun height above the horizon (default: CARLA's ClearNoon); ~30 = late afternoon")
+    p.add_argument("--no-bloom", action="store_true",
+                   help="with --record: turn off the camera's bloom and lens flare (debug lines stop glowing)")
     args = p.parse_args(argv)
     if sum(x is not None for x in (args.model, args.fixed_u, args.scripted_aim)) != 1:
         p.error("give exactly one of --model, --fixed-u and --scripted-aim")
@@ -272,8 +279,11 @@ def main(argv=None):
             spec = SpectatorController(env._world, env._vehicle, debug_draw=False)
         if args.record:
             video = _VideoRecorder(env._world, env._vehicle, args.record, fps=1.0 / (FIXED_DT * _VideoRecorder.EVERY),
-                                   dt=FIXED_DT, view="chase" if args.record_view == "auto" else args.record_view)
-            tail_until = int(INTRO_S / FIXED_DT)  # highlights: the opening cruise, then each hazard
+                                   dt=FIXED_DT, view="chase" if args.record_view == "auto" else args.record_view,
+                                   sun_altitude=args.sun_altitude, bloom=not args.no_bloom)
+            # highlights: the opening cruise, then each hazard (with --record-hazards: only those hazards)
+            tail_until = 0 if args.record_hazards else int(INTRO_S / FIXED_DT)
+        wanted = lambda h: not args.record_hazards or h in args.record_hazards
         max_ticks = int((1.6 * route_len / (args.mph * 0.44704) + 25.0 * len(plan) + 60.0) / FIXED_DT)
         stopped_ticks, end_reason, route_i, recoveries = 0, "max_ticks", 0, []
         route_xy = [(wp.transform.location.x, wp.transform.location.y) for wp in route[1]]
@@ -296,9 +306,13 @@ def main(argv=None):
             if spec is not None:
                 spec.tick(fixed_dt=FIXED_DT)
             if video is not None:
-                if info["triggered"]:
+                if info["triggered"] and wanted(hz):
                     tail_until = info["tick"] + int(TAIL_S / FIXED_DT)
-                lead = hz < len(plan) and plan[hz][0] - route_s[route_i] < LEAD_S * args.mph * 0.44704
+                    if not onset_marked:
+                        print(f"[video] hazard {hz} onset at {video.frames * _VideoRecorder.EVERY * FIXED_DT:.2f} s "
+                              f"of the video", flush=True)
+                lead = (hz < len(plan) and wanted(hz)
+                        and plan[hz][0] - route_s[route_i] < LEAD_S * args.mph * 0.44704)
                 view = args.record_view if args.record_view != "auto" else ("top" if info["triggered"] else "chase")
                 video.frame(info["tick"], _video_label(info, action, hz, plan, max_brake), view,
                             write=args.record_full or lead or info["tick"] <= tail_until)
@@ -315,6 +329,9 @@ def main(argv=None):
                 hz = next_spawnable_hazard(env, plan, hz + 1, skipped)
                 if hz == len(plan):
                     end_reason = "all hazards done"
+                    break
+                if args.record and args.record_hazards and hz > max(args.record_hazards):
+                    end_reason = "recorded hazards done"
                     break
                 recorder, drivable, onset_marked, policy_rows = TrajectoryRecorder(dt_s=FIXED_DT), [], False, []
             stopped_ticks = stopped_ticks + 1 if info["ego_speed_mps"] < 0.3 and not info["triggered"] else 0
@@ -391,7 +408,7 @@ class _VideoRecorder:
              "side": (1.0, -9.0, 2.2, -6.0, 90.0)}  # x, y, z (m), pitch, relative yaw (deg)
     BLEND_S, YAW_S = 0.8, 0.3
 
-    def __init__(self, world, vehicle, path, fps, dt, view="chase"):
+    def __init__(self, world, vehicle, path, fps, dt, view="chase", sun_altitude=None, bloom=True):
         import queue
 
         import carla
@@ -401,7 +418,15 @@ class _VideoRecorder:
         bp = world.get_blueprint_library().find("sensor.camera.rgb")
         for k, v in (("image_size_x", self.W), ("image_size_y", self.H), ("fov", 90)):
             bp.set_attribute(k, str(v))
-        world.set_weather(carla.WeatherParameters.ClearNoon)
+        if not bloom:  # CARLA's debug lines are unlit; bloom makes them glow
+            for k in ("bloom_intensity", "lens_flare_intensity"):
+                if bp.has_attribute(k):
+                    bp.set_attribute(k, "0.0")
+        weather = carla.WeatherParameters.ClearNoon
+        if sun_altitude is not None:
+            weather.sun_altitude_angle = sun_altitude
+        world.set_weather(weather)
+        self.frames = 0  # frames written so far (for cutting clips)
         self._pose, self._yaw = list(self.POSES[view]), vehicle.get_transform().rotation.yaw
         self._a_pose, self._a_yaw = 1.0 - math.exp(-dt / self.BLEND_S), 1.0 - math.exp(-dt / self.YAW_S)
         self._cam = world.spawn_actor(bp, self._transform())
@@ -446,6 +471,7 @@ class _VideoRecorder:
             draw.rectangle((0, 0, self.W, 46), fill=(0, 0, 0))
             draw.text((16, 9), label, fill=(255, 255, 255), font=self._font)
             self._writer.send(np.asarray(pic))
+            self.frames += 1
         target = self.POSES[view]
         if view == "top" and self._blocked(target):  # under an overpass the drone would be inside it: stay low
             target = self.POSES["chase"]

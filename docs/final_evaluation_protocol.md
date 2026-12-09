@@ -1,8 +1,9 @@
-# Final results: analysis plan (written 2026-12-01, before any held-out outcome was seen)
+# Final evaluation protocol (written 2026-12-01, before any held-out outcome was seen)
 
-Fixes what the final deck's results (slides 7-9) will measure and how, before the data exists, so the story follows the
-data and not the other way round. Queue: `src/_scratch/w12_heldout.sh` (launched 2026-12-01 19:16).
-Output: `artifacts/runs/circuit/w12_heldout/`, stage log `artifacts/runs/circuit/w12_heldout.log`.
+Fixes what the final results measure and how, before the data existed, so the story follows the data and not the
+other way round. Runs: `python -m carla_rl.scenarios.run_circuit` (one run per plan, driver and car).
+Analysis: `python -m carla_rl.analysis.final_results`, which writes the per-encounter table
+`artifacts/runs/circuit/w12_heldout/final_encounters.csv`; charts: `python -m carla_rl.figures.final_figures`.
 
 ## Why a new, held-out test set
 The 15 development plans (Town10HD seeds 0-5, Town05 0-3, Town02 0-4; 92 encounters) were used to choose the training
@@ -12,7 +13,7 @@ Evaluation is deterministic (Week 10: 3 repeats identical on all 92), so the var
 seeds, not between repeat runs.
 
 ## Drivers (all frozen; none tuned on these plans or on these cars)
-- **Learned policy, 7 seeds**: side-balanced recipe (w9_sidebal args, CARLA's car). s1-s3 = the existing final model;
+- **Learned policy, 7 seeds**: side-balanced recipe (CARLA's car). s1-s3 = the existing final model;
   s4-s7 trained 2026-12-01 with the identical recipe (manifest diff: only seed, steps, and new off-by-default options).
 - **Baseline rule**: full brake + swerve toward the side with more room (`--scripted-aim wider_side`).
 - **Brake only**: full brake, no swerve (`--fixed-u 0`), same car limits as everyone (primary baseline).
@@ -37,7 +38,7 @@ seeds, not between repeat runs.
 - **RQ3. When does steering pay off?** Realistic car. % safe by warning time (`ttc_s`) in 3 bins with equal encounter
   counts (tertiles of the held-out encounters' warning times, fixed from `ttc_s` alone, not from outcomes), per driver.
   Chart: one line per driver.
-- **Comfort (Izmirli, Dec 1).** Realistic car, encounters that every driver handles safely (so crashes don't skew it):
+- **Comfort.** Realistic car, encounters that every driver handles safely (so crashes don't skew it):
   median peak sideways g, peak jerk, tire stress per driver. Reported as numbers next to RQ1/RQ3, chart optional.
 
 ## Validity rules (decided now)

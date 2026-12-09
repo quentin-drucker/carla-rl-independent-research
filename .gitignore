@@ -21,6 +21,8 @@ notes/
 plans/
 worklog/
 .githooks/
+.gitattributes
+legacy/**/rl_training_notes.txt
 .gitmessage
 .github/
 src/_scratch/

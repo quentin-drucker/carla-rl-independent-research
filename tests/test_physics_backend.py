@@ -9,7 +9,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from physics_backend import (  # noqa: E402
+from carla_rl.sim.physics_backend import (  # noqa: E402
     BACKEND_CHRONO,
     BACKEND_DEFAULT,
     CHRONO_STATUS_API_CALL_COMPLETED,

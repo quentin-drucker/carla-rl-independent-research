@@ -8,7 +8,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from swept_path_clearance import (  # noqa: E402
+from carla_rl.geometry.swept_path_clearance import (  # noqa: E402
     build_ego_rooted_path_xy,
     classify_swept_path_lidar_observation,
     is_active_path_release_blocked,

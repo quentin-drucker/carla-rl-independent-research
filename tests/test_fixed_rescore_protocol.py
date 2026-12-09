@@ -9,7 +9,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from fixed_rescore_protocol import compare_to_archived, eta_text, load_archived_runs, progress_line  # noqa: E402
+from carla_rl.evaluation.fixed_rescore_protocol import compare_to_archived, eta_text, load_archived_runs, progress_line  # noqa: E402
 
 ARCHIVED = {"hazard_triggered": True, "trigger_time_s": 5.54, "ego_speed_at_trigger_mps": 9.737252689248136,
             "ego_dist_at_trigger_m": 42.5, "time_to_stop_s": 0.94, "outcome": "full_stop"}

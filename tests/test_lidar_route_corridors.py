@@ -11,7 +11,7 @@ if str(SRC_DIR) not in sys.path:
 
 import carla  # noqa: E402
 
-from lidar_utils import (  # noqa: E402
+from carla_rl.perception.lidar_processing import (  # noqa: E402
     lidar_min_distances_along_route_corridors,
     lidar_min_distance_along_transition_corridor,
     lidar_min_along_path_distance_in_swept_tube,

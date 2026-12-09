@@ -7,7 +7,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from route_recovery import PhysicalRouteReturnTracker  # noqa: E402
+from carla_rl.control.route_recovery import PhysicalRouteReturnTracker  # noqa: E402
 
 
 class PhysicalRouteReturnTrackerTests(unittest.TestCase):

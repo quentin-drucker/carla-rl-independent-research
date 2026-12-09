@@ -10,8 +10,8 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from trace_schema import TraceTick  # noqa: E402
-from trajectory_plot import (  # noqa: E402
+from carla_rl.evaluation.trace_schema import TraceTick  # noqa: E402
+from carla_rl.figures.trajectory_plot import (  # noqa: E402
     prepare_overlay_series,
     prepare_route_reference,
     render_overlay_figure,

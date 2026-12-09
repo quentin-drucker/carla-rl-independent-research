@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carla-rl"
+version = "1.0.0"
+description = "Safety-focused reinforcement learning for pedestrian avoidance in the CARLA simulator"
+requires-python = ">=3.12"
+# Pinned dependencies live in requirements.txt.
+
+[tool.setuptools.packages.find]
+where = ["src"]

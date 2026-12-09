@@ -10,7 +10,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from rl_eval_protocol import (  # noqa: E402
+from carla_rl.rl.eval_protocol import (  # noqa: E402
     LEGACY_COLLISION,
     LEGACY_FULL_STOP,
     LEGACY_SLOWED_AVOIDED,
@@ -28,7 +28,7 @@ from rl_eval_protocol import (  # noqa: E402
     trace_telemetry,
     window_decision,
 )
-from scenario_config import ScenarioConfig  # noqa: E402
+from carla_rl.scenarios.scenario_config import ScenarioConfig  # noqa: E402
 
 DT = 0.02
 
@@ -191,7 +191,7 @@ class RunnerArgsTests(unittest.TestCase):
         import contextlib
         import io
 
-        from eval_policy_encounters import _parse_args
+        from carla_rl.rl.eval_encounters import _parse_args
 
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             _parse_args(["--suite", "random"])

@@ -6,7 +6,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from encounter_metrics import (  # noqa: E402
+from carla_rl.evaluation.encounter_metrics import (  # noqa: E402
     count_direction_reversals,
     count_side_reversals,
     OUTCOME_CONTACT,
@@ -19,8 +19,8 @@ from encounter_metrics import (  # noqa: E402
     EncounterProtocol,
     compute_encounter_metrics,
 )
-from pedestrian_contact import EGO_HALF_LENGTH_M, EGO_HALF_WIDTH_M  # noqa: E402
-from trace_schema import TraceTick  # noqa: E402
+from carla_rl.geometry.pedestrian_contact import EGO_HALF_LENGTH_M, EGO_HALF_WIDTH_M  # noqa: E402
+from carla_rl.evaluation.trace_schema import TraceTick  # noqa: E402
 
 DT = 0.02
 PED = (50.0, 0.0)

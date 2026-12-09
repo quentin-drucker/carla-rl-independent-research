@@ -9,8 +9,8 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from eval_policy_encounters import _FixedAction  # noqa: E402
-from run_circuit import (POLICY_TICK_COLUMNS, _video_label, camera_position, critic_values,  # noqa: E402
+from carla_rl.rl.eval_encounters import _FixedAction  # noqa: E402
+from carla_rl.scenarios.run_circuit import (POLICY_TICK_COLUMNS, _video_label, camera_position, critic_values,  # noqa: E402
                          next_spawnable_hazard)
 
 
@@ -71,8 +71,8 @@ class CriticValuesTests(unittest.TestCase):
 
 class BrakeFirstTests(unittest.TestCase):
     def test_full_brake_while_braking_stops_else_the_wrapped_controller_and_its_attributes(self):
-        from eval_policy_encounters import _BrakeFirst
-        from rl_steering import STEERING_STATE_DIM, STATE_DIM, STEERING_STATE_NAMES
+        from carla_rl.rl.eval_encounters import _BrakeFirst
+        from carla_rl.rl.steering import STEERING_STATE_DIM, STATE_DIM, STEERING_STATE_NAMES
 
         class Inner:
             critic = "the inner critic"
@@ -90,8 +90,8 @@ class BrakeFirstTests(unittest.TestCase):
         self.assertEqual(bf.critic, "the inner critic")
 
     def test_once_fired_after_onset_it_keeps_braking_until_disarmed(self):
-        from eval_policy_encounters import _BrakeFirst
-        from rl_steering import STEERING_STATE_DIM, STATE_DIM, STEERING_STATE_NAMES
+        from carla_rl.rl.eval_encounters import _BrakeFirst
+        from carla_rl.rl.steering import STEERING_STATE_DIM, STATE_DIM, STEERING_STATE_NAMES
 
         class Inner:
             def predict(self, obs, deterministic=True):

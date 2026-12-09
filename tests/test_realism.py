@@ -10,8 +10,8 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from carla_aeb_env import cap_brake  # noqa: E402
-from lane_follow import limit_steer_rate  # noqa: E402
+from carla_rl.rl.carla_env import cap_brake  # noqa: E402
+from carla_rl.control.lane_follow import limit_steer_rate  # noqa: E402
 
 
 class SteerRateLimitTests(unittest.TestCase):
@@ -70,13 +70,13 @@ class _Vehicle:
 
 class CarSettingsTests(unittest.TestCase):
     def test_default_leaves_the_car_alone(self):
-        from carla_aeb_env import apply_car_settings
+        from carla_rl.rl.carla_env import apply_car_settings
         v = _Vehicle()
         self.assertIsNone(apply_car_settings(v))
         self.assertIsNone(v.applied)
 
     def test_lock_on_steered_wheels_only_and_grip_on_all(self):
-        from carla_aeb_env import apply_car_settings
+        from carla_rl.rl.carla_env import apply_car_settings
         v = _Vehicle()
         apply_car_settings(v, max_steer_angle_deg=35.0, tire_friction=1.5)
         self.assertIsNotNone(v.applied)
@@ -86,8 +86,8 @@ class CarSettingsTests(unittest.TestCase):
 
 class PlumbingTests(unittest.TestCase):
     def test_car_settings_flags(self):
-        from run_circuit import _parse_args as circuit_args, realism_setting
-        from train_steering import _parse_args as train_args
+        from carla_rl.scenarios.run_circuit import _parse_args as circuit_args, realism_setting
+        from carla_rl.rl.train_steering import _parse_args as train_args
         a = train_args(["--commit", "per_tick"])
         self.assertIsNone(a.max_steer_angle)
         self.assertIsNone(a.tire_friction)
@@ -104,7 +104,7 @@ class PlumbingTests(unittest.TestCase):
 
 
     def test_run_circuit_follows_manifest_unless_flag_given(self):
-        from run_circuit import _parse_args, realism_setting
+        from carla_rl.scenarios.run_circuit import _parse_args, realism_setting
         with tempfile.TemporaryDirectory() as d:
             model = os.path.join(d, "final_model.zip")
             with open(os.path.join(d, "manifest.json"), "w") as f:
@@ -121,7 +121,7 @@ class PlumbingTests(unittest.TestCase):
             _parse_args(["--scripted-aim", "wider_side", "--max-brake", "1.5"])
 
     def test_train_steering_flags(self):
-        from train_steering import _parse_args
+        from carla_rl.rl.train_steering import _parse_args
         a = _parse_args(["--commit", "per_tick"])
         self.assertIsNone(a.steer_rate_limit)
         self.assertIsNone(a.max_brake)

@@ -7,7 +7,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from train_steering import MPH_RANGE, TTC_RANGE_S, sample_scenario  # noqa: E402
+from carla_rl.rl.train_steering import MPH_RANGE, TTC_RANGE_S, sample_scenario  # noqa: E402
 
 
 class SampleScenarioTests(unittest.TestCase):
@@ -29,10 +29,10 @@ class SampleScenarioTests(unittest.TestCase):
 
 class ArgsTests(unittest.TestCase):
     def test_right_only_by_default_and_both_sides_on_request(self):
-        from train_steering import _parse_args
+        from carla_rl.rl.train_steering import _parse_args
         self.assertEqual(_parse_args(["--commit", "per_tick"]).u_min, 0.0)
         self.assertEqual(_parse_args(["--commit", "per_tick", "--u-min", "-1"]).u_min, -1.0)
-        import eval_policy_encounters as e
+        from carla_rl.rl import eval_encounters as e
         a = e._parse_args(["--suite", "test26", "--steer-commit", "per_tick", "--fixed-u", "-1", "-0.5", "--u-min", "-1"])
         self.assertEqual((a.u_min, a.fixed_u), (-1.0, [-1.0, -0.5]))
 
@@ -40,7 +40,7 @@ class ArgsTests(unittest.TestCase):
 class RotateMapsTests(unittest.TestCase):
     def test_loads_the_next_town_every_block_of_episodes(self):
         import gymnasium
-        from train_steering import RotateMaps
+        from carla_rl.rl.train_steering import RotateMaps
 
         class _Env(gymnasium.Env):  # records the town of every episode, like CarlaAEBEnv's _map_name
             observation_space = action_space = gymnasium.spaces.Discrete(1)
@@ -67,7 +67,7 @@ class RotateMapsTests(unittest.TestCase):
         self.assertEqual(env.loads, 2)  # no reload when the first town is already loaded
 
     def test_several_towns_on_the_command_line(self):
-        from train_steering import _parse_args
+        from carla_rl.rl.train_steering import _parse_args
         a = _parse_args(["--commit", "per_tick", "--circuit-map", "Town05_Opt", "Town01_Opt"])
         self.assertEqual(a.circuit_map, ["Town05_Opt", "Town01_Opt"])
 
@@ -75,7 +75,7 @@ class RotateMapsTests(unittest.TestCase):
 class LeftSameDirectionTests(unittest.TestCase):
     def test_only_a_driving_lane_running_the_same_way(self):
         import carla
-        from train_steering import left_same_direction
+        from carla_rl.rl.train_steering import left_same_direction
 
         class Wp:
             def __init__(self, lane_id, lane_type=carla.LaneType.Driving, left=None):
@@ -95,7 +95,7 @@ class WalkerSpawnRetryTests(unittest.TestCase):
     """reset() redraws a random training spot whose walker cannot spawn (a Town01 spot stopped two runs)."""
 
     def _env(self, fails, route_builder=object()):
-        from carla_aeb_env import CarlaAEBEnv
+        from carla_rl.rl.carla_env import CarlaAEBEnv
         env = CarlaAEBEnv.__new__(CarlaAEBEnv)
         env._config_fn, env._route_builder, env.setups = None, route_builder, 0
 
@@ -112,7 +112,7 @@ class WalkerSpawnRetryTests(unittest.TestCase):
         self.assertEqual(env.setups, 3)
 
     def test_gives_up_after_the_attempt_limit_or_on_a_fixed_route(self):
-        from carla_aeb_env import WALKER_SPAWN_ATTEMPTS
+        from carla_rl.rl.carla_env import WALKER_SPAWN_ATTEMPTS
         with self.assertRaises(RuntimeError):
             self._env(fails=WALKER_SPAWN_ATTEMPTS).reset()
         env = self._env(fails=1, route_builder=None)
@@ -131,7 +131,7 @@ class BlankInputsTests(unittest.TestCase):
     def test_wrapper_zeroes_only_the_named_inputs_on_reset_and_step(self):
         import gymnasium
         import numpy as np
-        from train_steering import BlankInputs, blank_indices, observation_names
+        from carla_rl.rl.train_steering import BlankInputs, blank_indices, observation_names
 
         class Ones(gymnasium.Env):
             observation_space = gymnasium.spaces.Box(-1.0, 1.0, (14,), np.float32)
@@ -153,7 +153,7 @@ class BlankInputsTests(unittest.TestCase):
         self.assertTrue((BlankInputs(Ones(), []).reset()[0] == 1).all())  # empty list = unchanged
 
     def test_unknown_input_name_is_refused(self):
-        from train_steering import _parse_args, blank_indices
+        from carla_rl.rl.train_steering import _parse_args, blank_indices
         with self.assertRaises(ValueError):
             blank_indices(["no_such_input"])
         with self.assertRaises(SystemExit):
@@ -163,7 +163,7 @@ class BlankInputsTests(unittest.TestCase):
         import json
         import tempfile
         import numpy as np
-        from train_steering import BlankedPolicy, blank_indices, trained_setting
+        from carla_rl.rl.train_steering import BlankedPolicy, blank_indices, trained_setting
 
         class Echo:
             critic = "inner-critic"
@@ -189,7 +189,7 @@ class RawInputsTests(unittest.TestCase):
 
     def test_raw_mode_drops_the_prediction_and_the_pedestrian_zone(self):
         from types import SimpleNamespace as NS
-        from carla_aeb_env import CarlaAEBEnv
+        from carla_rl.rl.carla_env import CarlaAEBEnv
 
         def env(raw):
             e = CarlaAEBEnv.__new__(CarlaAEBEnv)
@@ -210,6 +210,6 @@ class RawInputsTests(unittest.TestCase):
                            cooked_passage.right_edge_m - cooked_passage.left_edge_m - 1e-9)
 
     def test_flag_reaches_the_manifest_parser(self):
-        from train_steering import _parse_args
+        from carla_rl.rl.train_steering import _parse_args
         self.assertTrue(_parse_args(["--commit", "per_tick", "--raw-inputs"]).raw_inputs)
         self.assertFalse(_parse_args(["--commit", "per_tick"]).raw_inputs)

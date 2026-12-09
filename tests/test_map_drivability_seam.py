@@ -8,7 +8,7 @@ if str(SRC_DIR) not in sys.path:
 
 import carla  # noqa: E402
 
-from map_drivability import classify_point_drivability_seam_tolerant  # noqa: E402
+from carla_rl.sim.map_drivability import classify_point_drivability_seam_tolerant  # noqa: E402
 
 
 class FakeWaypoint:

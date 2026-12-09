@@ -6,12 +6,12 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from ego_clearance_override import (  # noqa: E402
+from carla_rl.control.ego_clearance_override import (  # noqa: E402
     compute_ego_pedestrian_distance_m,
     is_ego_geometrically_clear_of_pedestrian,
     is_pedestrian_behind_ego,
 )
-from pedestrian_contact import compute_ego_pedestrian_contact_radius_m  # noqa: E402
+from carla_rl.geometry.pedestrian_contact import compute_ego_pedestrian_contact_radius_m  # noqa: E402
 
 
 class ComputeEgoPedestrianDistanceTests(unittest.TestCase):

@@ -6,8 +6,8 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from merge_back import MergeBack, hazard_ahead_of_ego, hazard_behind_ego, path_clear_of_hazard  # noqa: E402
-from pedestrian_contact import EGO_HALF_LENGTH_M  # noqa: E402
+from carla_rl.control.merge_back import MergeBack, hazard_ahead_of_ego, hazard_behind_ego, path_clear_of_hazard  # noqa: E402
+from carla_rl.geometry.pedestrian_contact import EGO_HALF_LENGTH_M  # noqa: E402
 
 DT = 0.02
 

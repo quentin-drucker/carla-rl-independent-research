@@ -6,7 +6,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from test7___steering_validation_matrix import (  # noqa: E402
+from carla_rl.experiments.exp07_steering_validation_matrix import (  # noqa: E402
     ValidationObserver,
     NEAR_MISS_TTC_S,
 )

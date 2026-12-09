@@ -7,8 +7,8 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from physics_harness import summarize_stationary_hold  # noqa: E402
-from trace_schema import TraceTick  # noqa: E402
+from carla_rl.evaluation.physics_harness import summarize_stationary_hold  # noqa: E402
+from carla_rl.evaluation.trace_schema import TraceTick  # noqa: E402
 
 
 def _ticks(positions_yaws_speeds, dt=0.02, pitch=0.0):

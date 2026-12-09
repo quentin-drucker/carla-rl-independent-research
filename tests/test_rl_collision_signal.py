@@ -10,8 +10,8 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from pedestrian_contact import EGO_HALF_LENGTH_M, EGO_HALF_WIDTH_M, DEFAULT_PEDESTRIAN_RADIUS_M  # noqa: E402
-from rl_collision_signal import (  # noqa: E402
+from carla_rl.geometry.pedestrian_contact import EGO_HALF_LENGTH_M, EGO_HALF_WIDTH_M, DEFAULT_PEDESTRIAN_RADIUS_M  # noqa: E402
+from carla_rl.rl.collision_signal import (  # noqa: E402
     COLLISION_SIGNAL_GEOMETRIC,
     COLLISION_SIGNAL_LEGACY,
     combine_collision_signals,
@@ -204,7 +204,7 @@ class FullTraceEvidenceTests(unittest.TestCase):
     """Whole-trace check against the original evidence when it is on disk."""
 
     def test_whole_traces_match_fixture(self):
-        from trace_schema import read_trace_csv
+        from carla_rl.evaluation.trace_schema import read_trace_csv
 
         for case in _load_fixture():
             with self.subTest(case=case["case"], sweep=case["sweep"]):

@@ -7,8 +7,8 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from passage import Obstacle, compute_passage  # noqa: E402
-from rl_steering import (  # noqa: E402
+from carla_rl.geometry.passage import Obstacle, compute_passage  # noqa: E402
+from carla_rl.rl.steering import (  # noqa: E402
     STEER_COMMIT_LOCK_AT_ONSET,
     STEER_COMMIT_PER_TICK,
     STEERING_STATE_DIM,
@@ -212,7 +212,7 @@ class ObservationTests(unittest.TestCase):
         self.assertEqual(wider_side_u(self._obs(passage=one_lane)), 0.0)
 
     def test_brake_first_rule_brakes_only_while_full_braking_stops_in_time(self):
-        from rl_steering import brake_alone_stops
+        from carla_rl.rl.steering import brake_alone_stops
         def obs(speed_mps, line_m):
             o = list(self._obs(distance_to_pedestrian_line_m=line_m))
             o[0] = speed_mps / 26.82

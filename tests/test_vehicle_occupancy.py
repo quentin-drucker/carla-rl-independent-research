@@ -8,7 +8,7 @@ if str(SRC_DIR) not in sys.path:
 
 import carla  # noqa: E402
 
-from vehicle_occupancy import (  # noqa: E402
+from carla_rl.sim.vehicle_occupancy import (  # noqa: E402
     OccupancyActor,
     compute_actor_occupancy_radius_m,
     check_corridor_occupancy,

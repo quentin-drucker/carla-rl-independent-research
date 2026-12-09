@@ -9,7 +9,7 @@ if str(SRC_DIR) not in sys.path:
 
 import carla  # noqa: E402
 
-from map_drivability import (  # noqa: E402
+from carla_rl.sim.map_drivability import (  # noqa: E402
     classify_point_drivability,
     check_corridor_drivability,
 )

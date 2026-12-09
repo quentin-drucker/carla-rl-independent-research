@@ -6,7 +6,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from reactive_avoidance import compute_required_clearance_offset_m  # noqa: E402
+from carla_rl.control.reactive_avoidance import compute_required_clearance_offset_m  # noqa: E402
 
 
 class ComputeRequiredClearanceOffsetTests(unittest.TestCase):

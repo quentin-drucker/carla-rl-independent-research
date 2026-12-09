@@ -7,7 +7,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from circuit import (curve_speed_limit_mps, encounter_done, lane_change_offsets, place_hazards,  # noqa: E402
+from carla_rl.scenarios.circuit import (curve_speed_limit_mps, encounter_done, lane_change_offsets, place_hazards,  # noqa: E402
                      sample_hazard, straight_flags, training_spots, without_backtracking)
 
 

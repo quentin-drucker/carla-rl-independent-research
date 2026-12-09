@@ -6,7 +6,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from pedestrian_contact import (  # noqa: E402
+from carla_rl.geometry.pedestrian_contact import (  # noqa: E402
     compute_ego_pedestrian_contact_radius_m,
     compute_oriented_ego_pedestrian_clearance_m,
     detect_contact_ticks,

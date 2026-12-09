@@ -6,7 +6,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from scenario_config import crossing_lateral_offsets_m  # noqa: E402
+from carla_rl.scenarios.scenario_config import crossing_lateral_offsets_m  # noqa: E402
 
 LANE = 3.0
 

@@ -6,7 +6,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from physics_harness import (  # noqa: E402
+from carla_rl.evaluation.physics_harness import (  # noqa: E402
     compute_derived_kinematics,
     compute_lateral_displacement_m,
     compute_body_slip_angle_deg,

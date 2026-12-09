@@ -6,7 +6,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from test5___scripted_pedestrian_steering import (  # noqa: E402
+from carla_rl.scenarios.scripted_steering import (  # noqa: E402
     HazardClearRecoveryController,
     build_evasive_offset_fn,
 )

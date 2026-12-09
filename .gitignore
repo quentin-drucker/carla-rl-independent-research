@@ -1,13 +1,39 @@
-# Python virtual environment (rebuild with: python -m venv venv && pip install -r requirements.txt)
+# ---------------------------------------------------------------------------
+# Python environment and caches
+# ---------------------------------------------------------------------------
 venv/
 **/__pycache__/
 *.pyc
+*.egg-info/
+build/
 
-# Trained RL model checkpoints (large binaries, hundreds of snapshots per training run)
+# ---------------------------------------------------------------------------
+# Private working notes (kept locally, not part of the published research)
+# ---------------------------------------------------------------------------
+AGENTS.md
+CLAUDE.md
+.claude/
+.cursor/
+CONTRIBUTING.md
+WORKFLOW.md
+MASTER_CARLA_RESEARCH_SUMMARY.md
+notes/
+plans/
+worklog/
+.githooks/
+.gitattributes
+legacy/**/rl_training_notes.txt
+.gitmessage
+.github/
+src/_scratch/
+
+# ---------------------------------------------------------------------------
+# Large or regenerable research data
+# ---------------------------------------------------------------------------
+# Training checkpoints: hundreds of snapshots per run. The eight spring-2026
+# braking models listed below and the final steering policies in
+# artifacts/final_models/ are the only models kept in git.
 artifacts/checkpoints/*
-
-# These eight model-lineage ZIPs were already versioned before artifacts were reorganized.
-# Keep their moves trackable, but do not add new checkpoints or large binaries.
 !artifacts/checkpoints/sac_aeb_200k.zip
 !artifacts/checkpoints/sac_aeb_rand_1600k.zip
 !artifacts/checkpoints/sac_aeb_rand_300k.zip
@@ -17,57 +43,32 @@ artifacts/checkpoints/*
 !artifacts/checkpoints/sac_v2_2400k.zip
 !artifacts/checkpoints/sac_v3_1600k.zip
 
-# Raw per-run telemetry/sensor data (many small files per run; keep summary CSVs only)
+# Raw per-run telemetry from the spring-2026 sweeps (summary CSVs are kept).
 artifacts/runs/*/run_*/
-artifacts/runs/legacy_test3_rare_hazard_scenario/*/run_*/
+artifacts/runs/legacy_test3_rare_hazard_scenario/
 
-# Raw per-tick physical-limits traces/manifests (Week 3 physics harness) --
-# keep code, compact summaries, and findings in worklogs/PRs, not raw traces.
+# Raw per-tick traces and manifests from the fall-2026 experiments.
 artifacts/runs/physics/
-
-# Raw per-tick trajectory traces + rendered plots (Week 3 trajectory
-# visualization tooling) -- same reasoning, keep the tool and findings, not
-# raw run data/images.
 artifacts/runs/trajectory_viz/
-
-# Raw per-run traces/manifests from the steering-plus-braking baseline
-# (test26) -- same reasoning; findings go in worklogs/PRs/MASTER summary.
 artifacts/runs/steer_brake_baseline/
-
-# Raw per-episode traces/steps/metrics from encounter-protocol RL evaluation
-# (eval_policy_encounters.py) -- same reasoning.
 artifacts/runs/rl_encounter_eval/
-
-# Steering-policy training runs (train_steering.py): checkpoints with replay
-# buffers and per-episode logs -- large, regenerable; findings go in worklogs/MASTER.
 artifacts/runs/steering_train/
-
-# Raw per-run traces/metrics from the fixed-profile matched-sweep re-score
-# (test27) -- same reasoning.
 artifacts/runs/fixed_profile_rescore/
-
-# Raw camera frame captures
 artifacts/runs/legacy_ego_camera/
 
-# Throwaway diagnostic scripts/dumps for investigating a live finding --
-# not part of the numbered test suite, not a tracked research artifact.
-src/_scratch/
+# City-circuit runs: per-hazard traces. The final held-out results table is kept.
+artifacts/runs/circuit/*
+!artifacts/runs/circuit/w12_heldout/
+artifacts/runs/circuit/w12_heldout/*
+!artifacts/runs/circuit/w12_heldout/final_encounters.csv
 
-# AI-agent planning prompts/scratch — not part of the tracked research record
-plans/
+# Recorded demo videos and raw town screenshots.
+artifacts/videos/
+artifacts/figures/deck/towns/
 
-# Per-branch worklog CONTENT stays local/private (raw in-progress research notes).
-# The worklog SYSTEM itself (README, template, hook) stays tracked — see worklog/README.md.
-worklog/*
-!worklog/README.md
-!worklog/_TEMPLATE.md
-
-# Editor-local settings
+# ---------------------------------------------------------------------------
+# Editor and OS
+# ---------------------------------------------------------------------------
 .vscode/
-
-# OS artifacts
 Thumbs.db
 .DS_Store
-
-# City-circuit runs (run_circuit.py): per-hazard traces, regenerable.
-artifacts/runs/circuit/

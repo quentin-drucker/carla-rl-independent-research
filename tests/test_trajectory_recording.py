@@ -8,8 +8,8 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from trajectory_recording import build_trace_tick_from_telemetry, TrajectoryRecorder  # noqa: E402
-from trace_schema import read_trace_csv  # noqa: E402
+from carla_rl.evaluation.trajectory_recording import build_trace_tick_from_telemetry, TrajectoryRecorder  # noqa: E402
+from carla_rl.evaluation.trace_schema import read_trace_csv  # noqa: E402
 
 
 def _telemetry(**overrides):

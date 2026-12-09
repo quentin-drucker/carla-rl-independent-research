@@ -9,7 +9,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from route_lateral_control import (  # noqa: E402
+from carla_rl.control.route_lateral_control import (  # noqa: E402
     closest_route_index_xy,
     offset_point_xy,
     route_unit_right_xy,

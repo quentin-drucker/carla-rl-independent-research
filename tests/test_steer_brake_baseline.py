@@ -7,7 +7,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from steer_brake_baseline import (  # noqa: E402
+from carla_rl.control.steer_brake_baseline import (  # noqa: E402
     MODE_BRAKE_ONLY,
     MODE_BRAKE_STEER,
     MODE_NO_INTERVENTION,
@@ -79,7 +79,7 @@ class GeometryTests(unittest.TestCase):
 
 class PassageEdgeOffsetTests(unittest.TestCase):
     def _passage(self):
-        from passage import Obstacle, compute_passage
+        from carla_rl.geometry.passage import Obstacle, compute_passage
         return compute_passage(lambda lat: -5.0 <= lat <= 3.5, [Obstacle(0.0, 0.3)], ego_half_width_m=1.0, margin_m=0.25)
 
     def test_zero_before_onset_then_right_edge(self):
@@ -138,8 +138,8 @@ class PassageSweepTests(unittest.TestCase):
             baseline_scenario_config(35.0, 1.2, walker="sideways")
 
     def test_dynamic_pairs_behave_identically_until_the_change(self):
-        from steer_brake_baseline import DYNAMIC_WALKER_PAIRS
-        from walker_script import WalkerScript
+        from carla_rl.control.steer_brake_baseline import DYNAMIC_WALKER_PAIRS
+        from carla_rl.scenarios.walker_behavior import WalkerScript
         self.assertIsNone(baseline_scenario_config(35.0, 1.2, walker="right_far").walker_script)  # old cases unchanged
         for a, b in DYNAMIC_WALKER_PAIRS:
             paths = []

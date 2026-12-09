@@ -6,7 +6,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from encounter_metrics import (  # noqa: E402
+from carla_rl.evaluation.encounter_metrics import (  # noqa: E402
     count_direction_reversals,
     count_side_reversals,
     OUTCOME_CONTACT,
@@ -19,8 +19,8 @@ from encounter_metrics import (  # noqa: E402
     EncounterProtocol,
     compute_encounter_metrics,
 )
-from pedestrian_contact import EGO_HALF_LENGTH_M, EGO_HALF_WIDTH_M  # noqa: E402
-from trace_schema import TraceTick  # noqa: E402
+from carla_rl.geometry.pedestrian_contact import EGO_HALF_LENGTH_M, EGO_HALF_WIDTH_M  # noqa: E402
+from carla_rl.evaluation.trace_schema import TraceTick  # noqa: E402
 
 DT = 0.02
 PED = (50.0, 0.0)
@@ -289,6 +289,25 @@ class ContactCauseTests(unittest.TestCase):
     def test_no_contact_leaves_v4_equal_to_v3(self):
         m = compute_encounter_metrics(_trace(N_FULL, speed_fn=_brake_speed), onset_time_s=ONSET_S, protocol=PROTOCOL)
         self.assertEqual((m.contact_cause, m.outcome_v4, m.ego_safe_success), (None, m.outcome, m.safe_success))
+
+
+class TireStressTests(unittest.TestCase):
+    def test_braking_integrates_combined_accel_above_normal_speed_only(self):
+        # 15 m/s, 8 m/s^2 brake from onset: |a| = 8 while v >= 5 m/s (1.25 s), then excluded (low-speed transient).
+        m = compute_encounter_metrics(_trace(N_FULL, speed_fn=_brake_speed, ped=None),
+                                      onset_time_s=ONSET_S, protocol=PROTOCOL)
+        self.assertAlmostEqual(m.tire_stress_peak_mps2, 8.0, places=6)
+        self.assertAlmostEqual(m.tire_stress_integral_mps, 8.0 * 1.25, delta=8.0 * 2 * DT)
+
+    def test_cruise_has_no_stress_and_lateral_counts(self):
+        m = compute_encounter_metrics(_trace(N_FULL, speed_fn=lambda t: 10.0, ped=None),
+                                      onset_time_s=ONSET_S, protocol=PROTOCOL)
+        self.assertAlmostEqual(m.tire_stress_peak_mps2, 0.0)
+        ticks = _trace(N_FULL, speed_fn=lambda t: 10.0, ped=None)
+        for t in ticks:
+            t.yaw_rate_dps = 18.0  # 10 m/s x 0.314 rad/s = 3.14 m/s^2 sideways
+        m = compute_encounter_metrics(ticks, onset_time_s=ONSET_S, protocol=PROTOCOL)
+        self.assertAlmostEqual(m.tire_stress_peak_mps2, 10.0 * 0.1 * 3.141592653589793, places=4)
 
 
 if __name__ == "__main__":

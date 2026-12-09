@@ -5,7 +5,7 @@
   ],
   "exclude": [
     "artifacts",
-    "previous_src_tests",
+    "legacy",
     "src/_scratch",
     "venv"
   ]

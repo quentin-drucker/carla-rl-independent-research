@@ -6,7 +6,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from passage import (  # noqa: E402
+from carla_rl.geometry.passage import (  # noqa: E402
     Obstacle,
     admissible_center_intervals,
     compute_passage,

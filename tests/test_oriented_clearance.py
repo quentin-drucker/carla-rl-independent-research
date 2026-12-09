@@ -8,7 +8,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from oriented_clearance import (  # noqa: E402
+from carla_rl.geometry.oriented_clearance import (  # noqa: E402
     oriented_rectangle_circle_clearance_m,
     yaw_deg_to_forward_xy,
 )

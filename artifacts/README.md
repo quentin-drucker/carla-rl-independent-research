@@ -11,6 +11,7 @@ the results.
 |---|---|---|
 | `final_models/steering_policy_seed1..7/` | The seven final SAC steering policies, each with its training `manifest.json` and `episodes.csv` (see `final_models/README.md` for source commits) | `rl/train_steering.py` |
 | `runs/circuit/w12_heldout/final_encounters.csv` | One row per held-out encounter and driver: the data behind the final results | `analysis/final_results.py` |
+| `runs/circuit/w13_longer_warning/final_encounters.csv` | The same encounters with 2.25–3.2 s of warning (supplementary check: brake only, rule, seeds 1–3) | `analysis/final_results.py --run-dir` |
 | `figures/paper/` | Final results charts, white background (paper) | `figures/paper_figures.py` |
 | `figures/deck/` | The same charts in presentation style; `deck_*` from development data, `final_*` from held-out data | `figures/deck_figures.py`, `figures/final_figures.py` |
 | `figures/fig_*.png`, `figures/*.csv` | Development-set circuit figures and the tables they plot | `figures/circuit_figures.py`, `analysis/swerve_strategy.py`, `analysis/walking_speed.py` |

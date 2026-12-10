@@ -4,6 +4,10 @@ Safety-focused reinforcement learning for autonomous driving in the
 [CARLA](https://carla.org/) 0.9.16 simulator. Independent research by Quentin Drucker at
 Connecticut College (2026), advised by Prof. Ozgur Izmirli.
 
+**Paper:** [*Safety-Focused Reinforcement Learning for Autonomous Driving via Parameterized
+Rare-Hazard Scenarios in CARLA*](docs/paper.pdf) (PDF, December 2026). It covers the method,
+every result below, and the limitations in full.
+
 When a pedestrian steps into the car's path, a **Soft Actor-Critic (SAC)** policy decides how hard
 to brake and where across the road to steer. Classical code handles everything else: route
 following, cruise speed, and returning to the lane afterwards. The policy is trained on single
@@ -29,12 +33,22 @@ caused by the car and the car stayed on drivable road.
 - **Steering clearly beats braking alone.** Every learned seed saves far more encounters than brake
   only (exact McNemar test, p ≤ 3e-4 for each seed).
 - **The learned policy does not beat the simple rule.** Six of seven seeds are statistically
-  indistinguishable from it; one seed is worse (p = 0.012).
+  indistinguishable from it; one seed is worse (p = 0.012), but not after a Holm correction for
+  testing seven seeds.
+- **A held-out test changed the conclusion.** On the 92 development encounters used to choose the
+  training recipe and the final model, the three original seeds appeared to beat the rule on the
+  realistic car (47% vs 40%). On the held-out encounters the same seeds scored 36% against 38%.
 - **The learned policy drives more smoothly.** On encounters handled safely by both, the learned seeds
   have lower peak jerk than the rule (medians of 66–86 vs 102–104 m/s³ across seeds) and brake more gently.
 - **The car model changes the answer.** CARLA's default car grips at about 2.3 g; the realistic car
   (35° steering lock, about 1 g of grip, steering-rate limit, 75% brake cap) cuts every driver's
   success rate sharply.
+- **The held-out test is deliberately near the physical limit.** Pedestrians appear 0.6–1.5 s
+  (about 9–24 m) ahead, well inside the realistic car's roughly 35 m stopping distance. A
+  supplementary check, added after these results, reran the same 87 encounters with 2.25–3.2 s of
+  warning (about 35–50 m): brake only 98.9%, learned policy 98.5% (seeds 1–3), baseline rule 90.8%,
+  and no driver touched a pedestrian. The rule's extra failures were swerves off the road where
+  braking alone was enough ([protocol addendum](docs/final_evaluation_protocol.md#addendum-2026-12-09-longer-warning-check)).
 - Evaluation is deterministic: repeated runs give identical outcomes.
 
 Caveats: hazard onset is scripted at a set time to collision (an oracle, not perception), CARLA's
@@ -90,7 +104,7 @@ src/carla_rl/          the Python package
   paths.py             repository and CARLA install locations
 tests/                 offline unit tests (no CARLA needed)
 artifacts/             trained models, result tables, figures (see artifacts/README.md)
-docs/                  evaluation protocol and how-to guides
+docs/                  the paper (paper.pdf), evaluation protocol and how-to guides
 legacy/                the earliest spring-2026 prototype scripts, kept for reference
 ```
 
@@ -113,7 +127,7 @@ Everything runs as a module from the repository root.
 **Offline (no simulator):**
 
 ```powershell
-python -m unittest discover -s tests              # 547 unit tests, a few seconds
+python -m unittest discover -s tests              # 548 unit tests, a few seconds
 python -m carla_rl.analysis.final_results         # the held-out numbers above (needs the local run logs)
 python -m carla_rl.figures.final_figures          # final results charts, from the tracked results table
 python -m carla_rl.figures.paper_figures          # white-background versions for print

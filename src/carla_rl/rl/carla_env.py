@@ -265,7 +265,7 @@ class CarlaAEBEnv(gymnasium.Env):
                  predicted one, and the passage is the road alone (no
                  pedestrian zone cut out), for the observation and for the
                  u -> lateral target mapping. False (default) = as before.
-            steer_rate_limit_per_s / max_brake: Week 11 realism limits (Izmirli, Nov 17).
+            steer_rate_limit_per_s / max_brake: Week 11 realism limits.
                  steer_rate_limit_per_s caps how fast the APPLIED steer command
                  changes (per second, in CARLA steer units; all driving, since it
                  models the car). max_brake caps every brake the policy, the rule or

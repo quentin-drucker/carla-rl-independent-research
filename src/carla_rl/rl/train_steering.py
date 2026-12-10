@@ -4,7 +4,7 @@ Train a SAC steering policy in CarlaAEBEnv's steering mode (Phase 2, Week 5
 plan step 5). One run trains ONE commitment version; run it once with
 --commit lock_at_onset and once with --commit per_tick to compare them.
 
-Training scenarios (MASTER, "Phase 2 design decisions" 7): the test26
+Training scenarios (Phase 2): the test26
 stationary pedestrian (steer_brake_baseline.baseline_scenario_config) with
 speed uniform in 30-50 mph and onset TTC uniform in 0.3-1.5 s, sampled per
 episode from a seeded generator. Week 7: --walker samples uniformly from

@@ -22,7 +22,7 @@ Four matched controller modes:
                      existing scripted swerve (test5's
                      HazardClearRecoveryController).
   brake_passage_edge -- (Phase 2, 2026-10-05) from onset: the same brake PLUS
-                     Prof. Izmirli's rule: aim the steering at the extreme
+                     the passage-edge rule: aim the steering at the extreme
                      right edge of the "passage" (geometry/passage.py), i.e. passage
                      coordinate u = +1. A scripted reference for the learned
                      steering policy, which outputs u itself.
@@ -48,7 +48,7 @@ BRAKE_RAMP_UP_PER_S = 20.0        # "slam" end of ScenarioConfig's range: each
                                   # strategy's physical best case, not comfort
 
 
-WALKER_CASES = {  # name -> (walker_side, walker_cross); MASTER "Phase 2 design decisions" 10
+WALKER_CASES = {  # name -> (walker_side, walker_cross)
     "stationary": ("left", "stationary"),
     "right_far": ("right", "far"),   # walks left across the lane: the car can pass behind them on the right
     "left_far": ("left", "far"),     # walks right across the lane, into the car's escape side

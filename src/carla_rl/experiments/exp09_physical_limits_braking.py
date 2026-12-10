@@ -150,7 +150,7 @@ def _run_one_braking_case(
         run_id=case_id,
         test_family=RUN_FAMILY,
         created_at_iso=datetime.datetime.now().isoformat(),
-        carla_version=carla.__file__,  # best available version proxy; see MASTER summary caveats
+        carla_version=carla.__file__,  # best available version proxy
         map_name=world.get_map().name,
         vehicle_blueprint="vehicle.tesla.model3",
         weather_preset="ClearNoon",

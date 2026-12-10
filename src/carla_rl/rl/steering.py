@@ -5,7 +5,7 @@ Pure (no CARLA) pieces of the steering RL environment (Phase 2, Week 5 plan
 step 4a, 2026-10-10). CarlaAEBEnv wires them in as an opt-in mode in step 4b;
 the default braking-only mode does not use this file.
 
-Design (MASTER, "Phase 2 design decisions"):
+Design (Phase 2):
   Action       two numbers per tick: brake in [0, 1] and the passage
                coordinate u (geometry/passage.py). Right swerves only for now
                (u in [0, 1]); the bounds are parameters, so [-1, 1] is a
@@ -26,8 +26,8 @@ Design (MASTER, "Phase 2 design decisions"):
                  5. ride comfort (jerk, brake changes, lateral acceleration)
                1-4 are "safety", 5 is "comfort"; they are reported separately.
                The ordering is by weight size, not strictly lexicographic.
-               PROPOSED 2026-10-10, not yet confirmed by Quentin / Prof.
-               Izmirli: every number is a SteeringRewardConfig field.
+               Proposed 2026-10-10; every number is a
+               SteeringRewardConfig field.
 
 Offline-tested in tests/test_rl_steering.py.
 """
@@ -289,7 +289,7 @@ class SteeringRewardConfig:
     # never left the road, so road-keeping outranks clearance.
     enough_clearance_m: float = 1.0
     # Quentin, 2026-10-12 (was 0.5 m): about the US 3-ft (0.91 m) minimum for
-    # passing a cyclist; MASTER "Phase 2 design decisions" 9.
+    # passing a cyclist.
     w_jerk: float = W_JERK
     w_smooth_brake: float = W_SMOOTH_ACTION
     # The two comfort terms last semester's reward already had, same weights.

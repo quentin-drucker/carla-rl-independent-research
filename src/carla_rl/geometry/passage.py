@@ -3,9 +3,7 @@ geometry/passage.py
 
 The "passage": the lateral range across the road that the ego's CENTER can
 occupy at a given point ahead while its whole body stays on drivable surface
-and clear of obstacles (Phase 2, 2026-10-05; Prof. Izmirli's idea, recorded
-in MASTER "Design artifact: tightening lateral constraints" -> Resolution and
-"Phase 2 design decisions").
+and clear of obstacles (Phase 2, 2026-10-05).
 
 Coordinates are route-relative lateral offsets in meters, +right / -left
 (same convention as lane_follow_step(lateral_offset_m=...)); 0 is the route
@@ -16,7 +14,7 @@ The steering action is a passage coordinate u in [-1, +1]:
     u = +1  -> the rightmost admissible center position (the passage's right edge)
     u = -1  -> the leftmost admissible center position (the passage's left edge)
     between -> proportional (u * edge on that side)
-Extremes are Izmirli's "aim at the extreme edge" rule. Intermediate values
+Extremes are the "aim at the extreme edge" rule. Intermediate values
 may point into an obstacle's exclusion zone; learning when not to do that is
 the policy's job.
 

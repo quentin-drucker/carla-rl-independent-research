@@ -2,7 +2,7 @@
 
 Week 3, Workstream 2.5: the throttle/brake symmetry substudy of the
 connected vehicle physical-limits suite -- the last of the four
-substudies. Answers the advisor's Sep 22 question directly: does an equal
+substudies. Answers the Sep 22 question directly: does an equal
 [0,1] throttle and brake command produce equal physical magnitude?
 
 Design:

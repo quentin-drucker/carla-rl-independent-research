@@ -122,7 +122,7 @@ def gather_occupancy_actors(
     Thin and not offline-tested directly (mirrors other live-only harness
     helpers in this codebase, e.g. physics_harness.accelerate_to_matched_
     entry_speed) -- the geometry it feeds is what check_corridor_occupancy
-    tests. actor_filter defaults to "vehicle.*" per the advisor's original
+    tests. actor_filter defaults to "vehicle.*" per the original
     framing ("check whether a car is in its way to swerve"); pedestrians
     and the ego's own sensors are excluded by construction.
     """

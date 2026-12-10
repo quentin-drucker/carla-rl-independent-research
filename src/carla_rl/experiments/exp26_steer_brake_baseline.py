@@ -4,7 +4,7 @@ Deterministic steering-plus-braking baseline under CARLA DEFAULT physics
 (Week 4 decision). For each (speed, onset TTC) case it runs matched
 controller modes on the same scenario -- see control/steer_brake_baseline.py:
 
-    no_intervention | brake_only | brake_steer | brake_passage_edge (Phase 2: Izmirli's
+    no_intervention | brake_only | brake_steer | brake_passage_edge (Phase 2: the
     passage-edge rule, geometry/passage.py; the passage is computed once from the stationary
     pedestrian's position and recorded in each manifest)
 
@@ -99,7 +99,7 @@ SWERVE_SIDE_SIGN = +1             # route-right (more room at this location, Wee
 SWERVE_MARGIN_M = 0.6             # test18's buffered clearance margin
 SWERVE_SHIFT_DURATION_S = 0.5     # test18's live-validated shift duration
 PROTOCOL = EncounterProtocol(horizon_s=8.0)
-# Reported beside the primary 0.3 m radius: CARLA's measured walker box (MASTER, Phase 2 decision 5).
+# Reported beside the primary 0.3 m radius: CARLA's measured walker box.
 ALT_RADIUS_PROTOCOL = dataclasses.replace(PROTOCOL, pedestrian_radius_m=0.188)
 SMOKE_CASES = [(35.0, 1.2)]
 
@@ -283,7 +283,7 @@ def _steering_manifest(steering_fn, swerve_offset_m, passage_frame):
         return None
     if isinstance(steering_fn, PassageEdgeOffset):
         p = steering_fn.passage
-        return {"rule": "passage_edge (Izmirli): aim at passage coordinate u (1 = the right edge)", "u": steering_fn.u,
+        return {"rule": "passage_edge: aim at passage coordinate u (1 = the right edge)", "u": steering_fn.u,
                 "u_bounds": [steering_fn.u_min, steering_fn.u_max],
                 "target_offset_m": steering_fn.last_target_m,
                 "missing_passage_ticks": steering_fn.missing_passage_ticks,

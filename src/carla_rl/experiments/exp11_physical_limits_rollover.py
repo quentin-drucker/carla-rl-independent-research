@@ -1,6 +1,6 @@
 """experiments/exp11_physical_limits_rollover.py
 
-Week 3, Workstream 2.3: the rollover/flip boundary substudy of the
+The rollover/flip boundary substudy of the
 connected vehicle physical-limits suite. Reuses the test10 steering-lock
 setup (coasting full-lock turns, direct low-level control) and increases
 speed only through a bounded, predeclared sequence -- this is NOT an
@@ -10,7 +10,7 @@ Matrix: 5 bounded entry speeds (30/45/60/75/90 mph) x left/right, step
 steering only (the more aggressive of the two commands already
 characterized in test10 -- no need to also test ramp here).
 
-Safety design per the plan:
+Safety design:
     - Every tick, roll angle is monitored live. If it crosses
       EARLY_STOP_ROLL_DEG, steering is immediately released and the brake
       is applied -- the run does not continue driving deeper into an
@@ -23,9 +23,8 @@ Safety design per the plan:
       substudy reports "not_observed_in_tested_range" and stops; it does
       not escalate further seeking a positive result.
     - The FIRST case that reaches EARLY_STOP_ROLL_DEG is automatically
-      repeated once more at the end of the run, per the plan's "repeat the
-      first apparent rollover boundary case to distinguish reproducible
-      behavior from a one-off physics artifact."
+      repeated once more at the end of the run, to distinguish reproducible
+      behavior from a one-off physics artifact.
 
 Reported quantities: max/final roll angle, vertical position (pos_z_m)
 range, terminal orientation (final roll/pitch), collision (via a collision
@@ -334,7 +333,7 @@ def main():
             "develop -- those are reported as rollover='confounded_by_map_collision', NOT as "
             "'not_observed_in_tested_range', since the maneuver's own dynamics were never actually tested at "
             "that speed/location. This substudy does NOT escalate speed further, and does NOT relocate to a more "
-            "open area to force a positive rollover result -- per the Week 3 plan, a bounded sequence with these "
+            "open area to force a positive rollover result -- by design, a bounded sequence with these "
             "outcomes is itself a valid, reportable result (recommended next step: "
             " repeat this substudy at an open, unobstructed spawn location before drawing "
             "any conclusion about intrinsic rollover behavior at these speeds)."
@@ -344,7 +343,7 @@ def main():
         "CARLA 0.9.16's Python API -- wheel_slip_signal=not_measurable for every case above. Roll/orientation "
         "and collision are CARLA's own reported physics/contact state, not a claim about real-world rollover "
         "risk for this vehicle. left_drivable_surface uses the same conservative project_to_road=False map "
-        "query already validated in Week 2's sim/map_drivability.py."
+        "query already validated in sim/map_drivability.py."
     )
     print(f"\nRun evidence written under: {run_dir}")
 

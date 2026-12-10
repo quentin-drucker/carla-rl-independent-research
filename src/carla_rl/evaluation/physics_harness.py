@@ -1,8 +1,8 @@
 """
 evaluation/physics_harness.py
 
-Shared harness for the Week 3 CARLA vehicle physical-limits test suite
-(steering lock, rollover, braking, throttle/brake response) (Week 3).
+Shared harness for the CARLA vehicle physical-limits test suite
+(steering lock, rollover, braking, throttle/brake response).
 
 Design goals:
   - One shared harness/schema instead of four unrelated scripts.
@@ -144,7 +144,7 @@ def compute_body_slip_angle_deg(
     This is a standard vehicle-dynamics quantity computable purely from
     position/velocity and yaw -- it does NOT require or imply any per-wheel
     slip/lock signal, and this module does not claim it as evidence of tire
-    skid. It is exposed as the plan's "observable loss-of-control proxy":
+    skid. It is exposed as an observable loss-of-control proxy:
     a large body slip angle means the car is travelling substantially
     sideways relative to where it is pointed, which is measurable and
     reportable without a skid/wheel-lock label.
@@ -190,7 +190,7 @@ def compute_lateral_accel_from_yaw_rate(
     """Centripetal lateral acceleration approximation: a_lat = v * omega.
 
     This is the standard planar kinematic approximation (ignores body slip
-    angle rate), adequate as a coarse proxy per the plan -- it is not a
+    angle rate), adequate as a coarse proxy -- it is not a
     claim about actual tire lateral force.
     """
     if yaw_rate_dps is None:
@@ -376,8 +376,8 @@ def compute_rise_time_s(
     final sample's |value|, or None if the final value is ~0 (nothing to
     rise to) or the input is empty.
 
-    A coarse, descriptive "how fast does the response build up" metric per
-    the plan's "time constants, saturation" requirement -- assumes a
+    A coarse, descriptive "how fast does the response build up" metric for
+    time constants and saturation -- assumes a
     roughly monotonic approach to the final value; does not attempt to fit
     an actual first-order time constant.
 
@@ -399,7 +399,7 @@ def compute_rise_time_s(
 
 def summarize_stationary_hold(ticks, *, early_window_s=(1.0, 3.0), late_window_s=2.0) -> dict:
     """Descriptive motion summary for a vehicle that is SUPPOSED to stay
-    still (Week 4 Chrono hold diagnostic). ticks: TraceTick rows of the
+    still (the Chrono hold diagnostic, exp25). ticks: TraceTick rows of the
     hold window only, in order.
 
     Reports how far it moved (net and along its path), how much it turned,
@@ -463,8 +463,8 @@ def summarize_stationary_hold(ticks, *, early_window_s=(1.0, 3.0), late_window_s
 def classify_upright_recovery(*, final_abs_roll_deg: float, upright_threshold_deg: float = 15.0) -> str:
     """"upright" / "not_upright" -- a plain, predeclared threshold check on
     the vehicle's roll angle after a maneuver has ended and it has settled.
-    Deliberately coarse (matches the plan's "whether the vehicle recovers
-    upright" requirement) -- does not attempt a "how close to tipping"
+    Deliberately coarse (only whether the vehicle recovers
+    upright) -- does not attempt a "how close to tipping"
     gradation.
     """
     return "upright" if final_abs_roll_deg < upright_threshold_deg else "not_upright"
@@ -479,7 +479,7 @@ def classify_throttle_brake_symmetry(
     Returns "symmetric" if the two magnitudes are within tolerance_ratio of
     the larger one, otherwise "asymmetric". Does not claim which direction
     is "better" -- only whether equal numeric commands produced comparable
-    physical magnitudes, per the plan's RL-design framing.
+    physical magnitudes, which is what matters for the RL action design.
     """
     a = abs(accel_response_mps2)
     d = abs(decel_response_mps2)
@@ -680,8 +680,8 @@ def accelerate_to_matched_entry_speed(
 ) -> float:
     """Accelerates under full throttle until reaching speed_fraction of
     target_mps, then returns the ACTUAL speed achieved at that moment (not
-    target_mps) -- per the plan's "use matched actual entry speeds rather
-    than requested speeds." Callers should log the returned value as the
+    target_mps) -- matched actual entry speeds rather
+    than requested speeds. Callers should log the returned value as the
     test's true entry speed, not the requested target.
     """
     vehicle.apply_control(carla.VehicleControl(throttle=1.0, brake=0.0))

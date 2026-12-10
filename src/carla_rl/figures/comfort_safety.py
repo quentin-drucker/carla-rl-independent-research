@@ -1,6 +1,5 @@
 """
 figures/comfort_safety.py
-Quentin | Junior Spring Research, 2026.
 
 Compares SAC 1600k vs the four hand-designed braking profiles across
 three dimensions on the matched 200-scenario sweep:

@@ -53,7 +53,7 @@ WALKER_CASES = {  # name -> (walker_side, walker_cross)
     "right_far": ("right", "far"),   # walks left across the lane: the car can pass behind them on the right
     "left_far": ("left", "far"),     # walks right across the lane, into the car's escape side
     "left_near": ("left", "near"),   # walks to the lane center and stops there
-    # Quentin 2026-10-23: crossing pedestrians keep walking across the whole road and off its far edge.
+    # 2026-10-23: crossing pedestrians keep walking across the whole road and off its far edge.
     "right_edge": ("right", "far_edge"),
     "left_edge": ("left", "far_edge"),
 }
@@ -66,7 +66,7 @@ def _walk(to_frac, v, max_s=None):
     return {"kind": "walk", "to_frac": to_frac, "speed_mps": v, **({} if max_s is None else {"max_s": max_s})}
 
 
-# Week 7 (scenarios/walker_behavior.py): pedestrians that change behavior after onset. All start
+# Dynamic pedestrians (scenarios/walker_behavior.py): pedestrians that change behavior after onset. All start
 # on the right (+2.55 m) and are identical until the change time c, so a route
 # locked before c cannot tell the members of a pair apart. name -> phases(v, c).
 DYNAMIC_WALKER_CASES = {

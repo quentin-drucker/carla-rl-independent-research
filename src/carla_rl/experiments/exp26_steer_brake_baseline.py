@@ -1,7 +1,7 @@
 """experiments/exp26_steer_brake_baseline.py
 
 Deterministic steering-plus-braking baseline under CARLA DEFAULT physics
-(Week 4 decision). For each (speed, onset TTC) case it runs matched
+(Chrono was not adopted). For each (speed, onset TTC) case it runs matched
 controller modes on the same scenario -- see control/steer_brake_baseline.py:
 
     no_intervention | brake_only | brake_steer | brake_passage_edge (Phase 2: the
@@ -79,7 +79,7 @@ from carla_rl.control.steer_brake_baseline import (
     mode_uses_steering,
     onset_gap_m,
 )
-from carla_rl.experiments.exp27_fixed_profile_rescore import (  # crash recovery, proven in the Week 5 overnight run
+from carla_rl.experiments.exp27_fixed_profile_rescore import (  # crash recovery, proven in an overnight run
     MAX_ATTEMPTS_PER_RUN,
     MAX_CONSECUTIVE_FAILED_RUNS,
     _carla_port_open,
@@ -95,7 +95,7 @@ RUNS_ROOT = os.path.join(RUNS_DIR, RUN_FAMILY)
 
 # Predeclared scenario/controller parameters (recorded in every manifest).
 BRAKE_TARGET = 1.0                # both braking modes: the same full brake
-SWERVE_SIDE_SIGN = +1             # route-right (more room at this location, Week 3)
+SWERVE_SIDE_SIGN = +1             # route-right (more room at this location)
 SWERVE_MARGIN_M = 0.6             # test18's buffered clearance margin
 SWERVE_SHIFT_DURATION_S = 0.5     # test18's live-validated shift duration
 PROTOCOL = EncounterProtocol(horizon_s=8.0)
@@ -399,7 +399,7 @@ def _start_sweep(cases, modes, passage_u, swerve_offset_m, client_version, serve
             "git_commit": _git("rev-parse", "HEAD"), "git_branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
             "git_tracked_changes": dirty, "git_dirty": bool(dirty),
             "physics_backend": BACKEND_DEFAULT,
-            "physics_backend_note": "CARLA default vehicle physics; Chrono never enabled (Week 4 decision).",
+            "physics_backend_note": "CARLA default vehicle physics; Chrono never enabled.",
             "carla_client_version": client_version, "carla_server_version": server_version,
             "python_version": sys.version, "platform": platform.platform(),
             "cases": cases, "modes": modes, "passage_u": passage_u, "protocol": PROTOCOL.__dict__,

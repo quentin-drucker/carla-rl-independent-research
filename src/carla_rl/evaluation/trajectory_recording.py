@@ -1,13 +1,13 @@
 """
 evaluation/trajectory_recording.py
 
-Week 3 Workstream 3.1: a controller-independent trajectory record.
+A controller-independent trajectory record.
 
 Converts the telemetry dict already returned by lane_follow_step (plus a
 couple of scenario-loop-only quantities: triggered/drive_mode transitions,
 which lane_follow_step itself does not know about) into the shared
 TraceTick format from evaluation/trace_schema.py -- the same schema the physical-
-limits test suite (Workstream 2) already writes.
+limits test suite already writes.
 
 This module is deliberately pure/offline-testable: build_trace_tick_from_
 telemetry() takes a plain dict and floats, no CARLA actor objects. The only

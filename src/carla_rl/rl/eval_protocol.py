@@ -7,7 +7,7 @@ Pure helpers for scoring learned policies with the common encounter protocol
 Why not rl/eval_braking.py / rl/eval_braking_on_sweep.py: they infer "full_stop" from any
 non-collision termination (so a far-cross pedestrian clearing the road counts
 as a stop), measure center-to-center distance, use per-controller time
-windows, rely on CARLA's collision sensor (which missed every Week 4 contact),
+windows, rely on CARLA's collision sensor (which missed every test26 contact),
 save no traces or provenance, and overwrite their CSVs. Their outcome labels
 are not trustworthy.
 
@@ -19,7 +19,7 @@ The protocol here is the one test26 uses for the scripted baselines:
   - write timestamped, never-overwritten evidence with full provenance.
 
 The legacy label is still computed (legacy_outcome_label) so a re-audit can
-show where last semester's labels and the protocol disagree. It is never the
+show where the spring 2026 labels and the protocol disagree. It is never the
 reported outcome.
 
 Pure: no CARLA, SB3, or torch imports. Offline-tested in
@@ -217,7 +217,7 @@ SUMMARY_COLUMNS = [
 def parity_differences(env: dict, ref: dict, *, clearance_tol_m: float = 0.03, speed_tol_mps: float = 0.05,
                        time_tol_s: float = 0.021) -> List[str]:
     """Where an environment episode's encounter metrics differ from the
-    scripted test26 run of the same case; [] means parity (step 4 gate 3).
+    scripted test26 run of the same case; [] means parity.
 
     Always compared: the outcome and the speed at onset. For a contact: the
     impact speed and its time after onset; nothing later, because CARLA's

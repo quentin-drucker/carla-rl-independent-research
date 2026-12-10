@@ -1,7 +1,7 @@
 """figures/circuit_figures.py
 
-Regenerates the final-presentation results figures from the circuit evaluation logs, so they can be rebuilt
-after every retrain (Week 10 start, 2026-11-09). Every number is read from each run's hazards.csv
+Regenerates the circuit results figures from the circuit evaluation logs, so they can be rebuilt
+after every retrain (2026-11-09). Every number is read from each run's hazards.csv
 (ego_safe_success, the run's own "safe (v4)" score; checked against the run's SUMMARY line).
 
 Each controller is a set of scenarios/run_circuit.py logs named <Town>_p<plan>_<tag>.log in artifacts/runs/circuit/<folder>
@@ -56,7 +56,7 @@ CARS = [
     ("Worn car\n(worn brakes: 60% cap, ~1 g grip)", "Side-balanced, worn car", "Rule, worn car"),
 ]
 
-# fig_hw7_inputs.png: (CONTROLLERS label, presentation label), top to bottom after the rule.
+# fig_inputs.png: (CONTROLLERS label, short label), top to bottom after the rule.
 PRESENTATION = [
     ("+ left-lane training (side-balanced)", "SAC, calculated inputs\n(predicted pedestrian position)"),
     ("Side-balanced, raw inputs", "SAC, raw inputs\n(current position, plain road edges)"),
@@ -188,7 +188,7 @@ def main():
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(FIG_DIR / "fig_safe_by_town.png", dpi=160)
     plt.close(fig)
-    # Presentation version (HW7): the input question only, short labels, the rule as its own row.
+    # Short version: the input question only, short labels, the rule as its own row.
     by_label = dict(data)
     simple = [("Simple rule\n(full brake, swerve to roomier side)", [pct(rule, PLANS)])]
     simple += [(short, [pct(t, PLANS) for t in by_label[lab].values()]) for lab, short in PRESENTATION
@@ -201,9 +201,9 @@ def main():
     fig.suptitle("What does the learned policy need to see?  (dots = 3 training seeds, bar = mean)",
                  x=0.01, ha="left", fontsize=12, color=INK)
     fig.tight_layout(rect=(0, 0, 0.97, 0.93))
-    fig.savefig(FIG_DIR / "fig_hw7_inputs.png", dpi=200)
+    fig.savefig(FIG_DIR / "fig_inputs.png", dpi=200)
     plt.close(fig)
-    # Presentation (Week 11-12): one learned model and the rule on three cars; blue = SAC seeds, orange = rule.
+    # One learned model and the rule on three cars; blue = SAC seeds, orange = rule.
     cars = []
     for car, sac, rule_label in CARS:
         if sac in by_label:
@@ -222,7 +222,7 @@ def main():
     fig.savefig(FIG_DIR / "fig_three_cars.png", dpi=200)
     plt.close(fig)
     print(f"[figures] wrote {FIG_DIR}: circuit_results.csv, fig_safe_overall.png, fig_safe_by_town.png, "
-          "fig_hw7_inputs.png, fig_three_cars.png")
+          "fig_inputs.png, fig_three_cars.png")
 
 
 if __name__ == "__main__":

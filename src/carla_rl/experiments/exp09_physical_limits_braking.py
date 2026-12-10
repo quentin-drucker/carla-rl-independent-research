@@ -1,6 +1,6 @@
 """experiments/exp09_physical_limits_braking.py
 
-Week 3, Workstream 2.4: the braking-behavior substudy of the connected
+The braking-behavior substudy of the connected
 vehicle physical-limits suite, built on the shared harness
 (evaluation/physics_harness.py) and trace schema (evaluation/trace_schema.py).
 
@@ -18,12 +18,11 @@ Python API exposes no validated per-wheel slip/lock signal. This script
 therefore never labels anything "skid", "wheel lock", "understeer", or
 "oversteer" -- only measured stopping distance/time, peak/mean
 deceleration, and yaw/path deviation, using the evidence-status vocabulary
-from the Week 3 plan ("confirmed" / "not_observed_in_tested_range" /
+used across the suite ("confirmed" / "not_observed_in_tested_range" /
 "inconclusive" / "not_measurable").
 
 Uses matched ACTUAL entry speed (physics_harness.accelerate_to_matched_
-entry_speed), not the requested target, per the plan's explicit
-requirement -- the requested target is only ever the throttle-phase input.
+entry_speed), not the requested target, by design -- the requested target is only ever the throttle-phase input.
 
 Usage (CARLA must already be running):
     python -X utf8 -m carla_rl.experiments.exp09_physical_limits_braking
@@ -61,8 +60,7 @@ TARGET_MAP = "Town04_Opt"
 STOPPED_MPS = 0.15
 MAX_TICKS = 2000
 
-# Compact matrix per the plan's "4 command levels x matched entry speeds"
-# guidance -- one representative speed and friction per cell for this first
+# Compact matrix (4 command levels x matched entry speeds) -- one representative speed and friction per cell for this first
 # live pass; boundary repeats and the full compact matrix are next-slice
 # work.
 TARGET_SPEEDS_MPH = [35.0]

@@ -185,7 +185,7 @@ class BlankInputsTests(unittest.TestCase):
 
 
 class RawInputsTests(unittest.TestCase):
-    """Input-reduction retrain (Week 10): current pedestrian position, road-only passage."""
+    """Input-reduction retrain: current pedestrian position, road-only passage."""
 
     def test_raw_mode_drops_the_prediction_and_the_pedestrian_zone(self):
         from types import SimpleNamespace as NS

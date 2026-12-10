@@ -1,6 +1,5 @@
 """
 rl_reward_design.py
-Quentin | Junior Spring Research, 2026.
 
 =============================================================================
 REINFORCEMENT LEARNING DESIGN — AEB Braking Controller
@@ -502,7 +501,7 @@ def compute_reward(
 #       The compute_reward() function returns a breakdown dict with r_safety,
 #       r_comfort, r_efficiency separately. Log all three via:
 #           info["r_safety"] = breakdown["r_safety"]
-#       in your Gymnasium env's step() method, then monitor in TensorBoard.
+#       in the Gymnasium env's step() method, then monitor in TensorBoard.
 #       Delavari et al. (2025) Section 10.4 warns that aggregating multiple
 #       objectives into one scalar hides trade-offs — logging separately
 #       directly addresses this.

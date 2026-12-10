@@ -34,7 +34,7 @@ from carla_rl.geometry.oriented_clearance import (
 )
 
 # Tesla Model 3 bounding-box half-extents, confirmed live via
-# vehicle.bounding_box.extent (2026-09-26, Week 3 occupancy work):
+# vehicle.bounding_box.extent (2026-09-26):
 # extent.x=2.396m (half-length), extent.y=1.082m (half-width).
 EGO_HALF_LENGTH_M = 2.396
 EGO_HALF_WIDTH_M = 1.082

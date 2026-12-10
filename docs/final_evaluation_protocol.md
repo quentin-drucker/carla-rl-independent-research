@@ -9,7 +9,7 @@ Analysis: `python -m carla_rl.analysis.final_results`, which writes the per-enco
 The 15 development plans (Town10HD seeds 0-5, Town05 0-3, Town02 0-4; 92 encounters) were used to choose the training
 variant and the final model, so scores on them are optimistic. The final numbers come from **new plans never used for any
 choice**: Town10HD seeds 6-11, Town05 4-7, Town02 5-9 (same per-town counts). Development-set numbers stay as backup only.
-Evaluation is deterministic (Week 10: 3 repeats identical on all 92), so the variation that matters is between training
+Evaluation is deterministic (3 repeats were identical on all 92), so the variation that matters is between training
 seeds, not between repeat runs.
 
 ## Drivers (all frozen; none tuned on these plans or on these cars)
@@ -48,7 +48,7 @@ seeds, not between repeat runs.
 - Brake-only stopping distance should match the calibration (realistic car ~35 m from 15 m/s).
 - Report whatever comes out, including a tie or a loss for the learned policy. Caveats stated once: CARLA's braking is
   weak (~0.33 g realistic car, ~0.48 g default car vs ~0.8 g real); ~1 stuck recovery per run on the realistic car
-  (between encounters); retraining on the realistic car did not help (Week 11, 5 seeds).
+  (between encounters); retraining on the realistic car did not help (5 seeds).
 
 ## Addendum (2026-12-09): longer-warning check
 Added after the held-out results had been reviewed, so it is not part of the plan above and its tests are exploratory.

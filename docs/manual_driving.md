@@ -38,5 +38,5 @@ The stock `manual_control_chrono.py` only prints `o pressed` on `Ctrl+O`, which 
 which physics is now active: count your presses (odd = Chrono, even = default).
 
 Chrono is for exploration only. All results in this project use CARLA's default physics
-(decided in Week 4 after `exp24`/`exp25` showed a Chrono car does not hold still under full
+(decided after `exp24`/`exp25` showed a Chrono car does not hold still under full
 brake in CARLA 0.9.16).

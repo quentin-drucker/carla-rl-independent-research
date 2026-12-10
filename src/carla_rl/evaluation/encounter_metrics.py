@@ -83,7 +83,7 @@ class EncounterProtocol:
     normal_speed_threshold_mps: float = LOW_SPEED_ARTIFACT_THRESHOLD_MPS
     # Peak deceleration and jerk are reported only over ticks at or above
     # this speed: below it, CARLA's default physics produces a documented
-    # ~-27 m/s^2 stopping snap (Week 3 braking finding).
+    # ~-27 m/s^2 stopping snap (exp09 braking finding).
     commitment_deadband_m: float = 0.25
     # Requested lateral targets within this distance of the route center
     # count as "no side chosen" for the side-reversal count.
@@ -93,7 +93,7 @@ class EncounterProtocol:
     moving_speed_threshold_mps: float = 0.5
     # The *_moving commitment counts use only ticks faster than this: once
     # the car has stopped, changing the aim does nothing, and counting it
-    # made a parked car look like a twitching one (Week 5).
+    # made a parked car look like a twitching one.
     stopped_contact_speed_mps: float = 0.5
     # v4: a first contact at or below this ego speed is the pedestrian's if
     # their motion, not the car's, closed the gap (see contact_cause).
@@ -156,7 +156,7 @@ class EncounterMetrics:
     peak_decel_normal_speed_mps2: Optional[float] = None
     max_abs_jerk_normal_speed_mps3: Optional[float] = None
     max_abs_lateral_accel_mps2: Optional[float] = None
-    # Tire-stress PROXY (Week 11, for tire wear), not physical wear and never in the reward: the combined
+    # Tire-stress PROXY (for tire wear), not physical wear and never in the reward: the combined
     # horizontal acceleration sqrt(a_long^2 + a_lat^2) (a_lat = speed x yaw rate) over the window, integrated
     # (m/s) and its peak (m/s^2). Normal-speed ticks only, like peak decel and jerk: below that CARLA's
     # low-speed brake transient reads ~27 m/s^2 for the last 0.2 s of every stop.

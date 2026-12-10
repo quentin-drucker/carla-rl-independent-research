@@ -1,6 +1,6 @@
 """experiments/exp27_fixed_profile_rescore.py
 
-Re-run last semester's final fixed-profile matched sweep (artifacts/runs/20260417_202355:
+Re-run the spring 2026 final fixed-profile matched sweep (artifacts/runs/20260417_202355:
 4 profiles x 200 configs) with trace recording, and score every run with the
 common encounter protocol -- the same onset, 8 s window and encounter_metrics
 used for the test26 baselines and the SAC v3 re-audit. Only then can fixed

@@ -1,6 +1,5 @@
 """
 sim/walker.py
-Quentin | Junior Spring Research, 2026.
 
 Goal:
 - Helpers for spawning and commanding a pedestrian (walker) for a repeatable "rare scenario".

@@ -65,7 +65,7 @@ def print_live_status(*, t, total_ticks, telemetry, target_mph):
 
     # distance: warn in "yellow" when below a "likely braking soon" threshold
     speed_mps = telemetry["speed_mps"]
-    d_warn = 6.0 + speed_mps * 1.2  # buffer_m + speed*headway_s (match your controller)
+    d_warn = 6.0 + speed_mps * 1.2  # buffer_m + speed*headway_s (matches the controller)
     dist_col = ANSI["yellow"] if (d_min is not None and d_min < d_warn) else ANSI["dim"]
 
     d_str = " None " if d_min is None else f"{d_min:5.1f}m"

@@ -1,6 +1,5 @@
 """
 evaluation/brake_calibration.py
-Quentin | Junior Spring Research, 2026.
 
 Finds the optimal (shortest-stopping) constant brake force for each speed
 by running short CARLA experiments at different brake levels.

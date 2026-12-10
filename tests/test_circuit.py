@@ -28,7 +28,7 @@ class StraightFlagsTests(unittest.TestCase):
 
 
 class LaneChangeOffsetsTests(unittest.TestCase):
-    """The route planner's lane changes become smooth ramps (Quentin's lap watching, 2026-11-01)."""
+    """The route planner's lane changes become smooth ramps (observed on recorded laps, 2026-11-01)."""
 
     @staticmethod
     def _road(jump_at=50, step_m=3.5, n=100, junction_at=None):  # heading +x, 2 m spacing; CARLA +y = right

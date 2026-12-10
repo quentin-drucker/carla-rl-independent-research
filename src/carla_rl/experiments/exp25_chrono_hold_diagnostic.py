@@ -1,6 +1,6 @@
 """experiments/exp25_chrono_hold_diagnostic.py
 
-Week 4 follow-up to test24: WHY doesn't a Chrono vehicle stay still with the
+Follow-up to test24: WHY doesn't a Chrono vehicle stay still with the
 brake held? test24's Chrono runs (2026-10-01) never reached the measured
 sequence: right after enable_chrono_physics() the parked car jolted, then
 crept at ~0.16 m/s while turning ~4.5 deg/s, with brake=1.0 commanded.
@@ -13,7 +13,7 @@ the 0.62 deg slope and ~12 cm on the flat road; unbraked it rolled ~3.4 m.
 Diagnosed cause: Chrono 6.0.0's ChBrakeSimple cannot model static sticking,
 and CARLA 0.9.16 never enables Chrono's brake locking. The hand-brake case
 is NOT a parking-brake test: CARLA passes brake + hand_brake to Chrono
-unclamped, so that case commands an out-of-range 2.0. Outcome (Week 4): the project stayed on CARLA's
+unclamped, so that case commands an out-of-range 2.0. Outcome: the project stayed on CARLA's
 default physics.
 
 This script holds a parked car still under a small set of controlled

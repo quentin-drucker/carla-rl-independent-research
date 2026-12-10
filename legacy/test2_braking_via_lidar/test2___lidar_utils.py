@@ -273,12 +273,12 @@ def draw_hazard_capped_cone(world, lidar_actor, *, cone_yaw_deg, cone_half_angle
     right_end = to_world(length_m, +max_lateral_m)
 
     # Draw:
-    col = carla.Color(80, 120, 160)  # same muted blue-gray as your cone
+    col = carla.Color(80, 120, 160)  # same muted blue-gray as the cone
     world.debug.draw_line(origin, left_cap,  thickness=0.04, color=col, life_time=life_time)
     world.debug.draw_line(origin, right_cap, thickness=0.04, color=col, life_time=life_time)
     world.debug.draw_line(left_cap, left_end,  thickness=0.04, color=col, life_time=life_time)
     world.debug.draw_line(right_cap, right_end, thickness=0.04, color=col, life_time=life_time)
 
-    # Centerline (optional, but matches your existing cone draw style)
+    # Centerline (optional, but matches the cone draw style)
     center_end = to_world(length_m, 0.0)
     world.debug.draw_line(origin, center_end, thickness=0.02, color=col, life_time=life_time)

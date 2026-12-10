@@ -1,6 +1,6 @@
 """tools/extract_contact_fixture.py
 
-Builds tests/fixtures/test26_contact_cases.json from the Week 4 test26 evidence
+Builds tests/fixtures/test26_contact_cases.json from the test26 evidence
 (git-ignored under artifacts/runs/steer_brake_baseline/), so the RL collision-signal
 tests can check the geometric contact signal against known outcomes on any
 clone. Offline only; reads traces, never re-simulates.

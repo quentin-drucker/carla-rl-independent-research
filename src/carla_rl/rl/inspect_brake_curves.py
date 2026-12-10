@@ -1,6 +1,5 @@
 """
 rl/inspect_brake_curves.py
-Quentin | Junior Spring Research, 2026.
 
 Per-tick brake curve inspection: runs the SAC agent on a small set of
 representative scenarios and visualizes what brake command it outputs

@@ -34,7 +34,7 @@ from carla_rl.scenarios.scripted_steering import (
 )
 
 OFFSETS_M = (1.0, 1.5, 2.0, 2.5)
-TRIGGER_TTC_S = 4.0        # "intermediate" timing from the Week 2 matrix
+TRIGGER_TTC_S = 4.0        # "intermediate" timing from the exp07 matrix
 BRAKE_HEADWAY_S = 0.1      # "steering_only" -- isolates real swerve clearance
 
 

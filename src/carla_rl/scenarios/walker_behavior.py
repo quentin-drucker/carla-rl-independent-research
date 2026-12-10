@@ -1,8 +1,7 @@
 """
 scenarios/walker_behavior.py
 
-Scripted pedestrian behavior that can CHANGE after the hazard starts (Week 7,
-2026-10-21): the question is whether a policy that re-decides every tick can
+Scripted pedestrian behavior that can CHANGE after the hazard starts (2026-10-21): the question is whether a policy that re-decides every tick can
 beat one that commits once, which needs pedestrians whose best response
 changes after onset (turn back, start late, pause, change speed).
 

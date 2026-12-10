@@ -1,6 +1,6 @@
 """experiments/exp10_physical_limits_steering_lock.py
 
-Week 3, Workstream 2.2: the steering-lock and stability substudy of the
+The steering-lock and stability substudy of the
 connected vehicle physical-limits suite, built on the shared harness
 (evaluation/physics_harness.py) and trace schema (evaluation/trace_schema.py) validated by the
 braking substudy (test9).
@@ -25,7 +25,7 @@ every run's manifest so any speed-dependent achieved wheel angle is
 correctly attributed to that documented curve rather than misread as
 evidence of something else.
 
-Evidence-status discipline (per the Week 3 plan): this script reports only
+Evidence-status discipline: this script reports only
 measured quantities -- achieved front-wheel steer angle, yaw rate, turn
 radius, lateral acceleration, speed loss, path deviation, and whole-body
 slip angle (velocity heading vs. yaw -- a standard, purely

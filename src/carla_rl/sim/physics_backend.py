@@ -1,8 +1,7 @@
 """
 sim/physics_backend.py
 
-Week 4 (Chrono feasibility):
-explicit physics-backend selection and provenance for the CARLA-Chrono
+Explicit physics-backend selection and provenance for the CARLA-Chrono
 feasibility smoke test (experiments/exp24_chrono_backend_smoke.py).
 
 Everything here is pure / filesystem-only -- no CARLA imports -- so path
@@ -405,7 +404,7 @@ SETTLE_AFTER_ENABLE = ControlPhase("settle_after_enable", 1.0, brake=1.0)
 # The measured sequence: acceleration, a modest steer doublet (right then
 # left, so net heading change is ~0 and the car stays in its lane group --
 # right first because the Town04_Opt spawn-242 location has more room to the
-# right; see the Week 3 occupancy finding), coast, and braking
+# right; see the occupancy tests), coast, and braking
 # with the wheel centred so braking is not confounded by steering.
 #
 # Version 2 (2026-10-01). Version 1 coasted through the steer doublet

@@ -128,7 +128,7 @@ class PassageSweepTests(unittest.TestCase):
                          (160.0, 20.0, "step_constant"))
         self.assertAlmostEqual(cfg.sim_seconds, 160.0 / (45.0 * 0.44704) + 30.0)
 
-    def test_walking_cases_reuse_last_semesters_walker_and_start_at_onset(self):
+    def test_walking_cases_reuse_the_braking_study_walker_and_start_at_onset(self):
         cfg = baseline_scenario_config(35.0, 1.2, walker="right_far", walker_speed_mps=1.2)
         self.assertEqual((cfg.walker_side, cfg.walker_cross, cfg.walker_speed_mps, cfg.trigger_ttc_s),
                          ("right", "far", 1.2, 1.2))

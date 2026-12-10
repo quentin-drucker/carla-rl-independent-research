@@ -1,6 +1,5 @@
 """
 test2___braking_via_lidar.py
-Quentin | Junior Spring Research, 2026.
 
 Goal:
 - baseline lane following (no autopilot)
@@ -102,7 +101,7 @@ def main():
     #   so visualization matches detection distance.
 
     # --- "lane corridor" cap so far-away cone doesn't see environmental distractions that raise cause for braking (hazard) ---
-    LANE_WIDTH_M = 3.3              # a lane is ~3.3m I think
+    LANE_WIDTH_M = 3.3              # a lane is ~3.3 m
     LANE_SIDE_MARGIN_M = 0.55       # small buffer so we don't miss near-lane hazards
     CONE_MAX_LATERAL_M = (LANE_WIDTH_M * 0.5) + LANE_SIDE_MARGIN_M
 
@@ -368,7 +367,7 @@ def main():
             obstacle.destroy()
 
         # restore world settings back to normal async mode
-        # (CARLA gets weird if you leave sync on and then run other scripts)
+        # (CARLA misbehaves for later scripts if synchronous mode is left on)
         restore_async_mode(world)
 
         print("Clean exit: destroyed ego + restored settings to default.")
@@ -402,7 +401,7 @@ def main():
             # - brake_prev_state: smoothed/ramped brake state
             # - brake_cmd: actual brake applied to vehicle
             #
-            # This is your primary tuning figure for safety + comfort.
+            # This is the primary tuning figure for safety + comfort.
             # -------------------------------------------------
             show_braking_view=True,
 

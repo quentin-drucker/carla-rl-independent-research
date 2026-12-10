@@ -65,7 +65,7 @@ ACTIVE_PATH_COMMIT_TICKS_REQ = 5
 # Helpers for lane-following control step (called from main loop)
 # -------------------------------------------------
 def limit_steer_rate(steer_cmd, speed_state, fixed_dt):
-    """Week 11 realism (opt-in): the applied steer may change by at most speed_state["steer_rate_limit_per_s"]
+    """Realism option (opt-in): the applied steer may change by at most speed_state["steer_rate_limit_per_s"]
     per second (a slow steering rack). Missing/None = no limit (unchanged behavior).
     Remembers the applied steer in speed_state["steer_prev"]; the first tick of an episode is not limited."""
     rate = speed_state.get("steer_rate_limit_per_s")
@@ -283,7 +283,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
     target_angle = math.atan2(dy, dx)
 
     # Heading error = desired direction - current direction.
-    # wrap_to_pi makes sure the error is the smallest-turn direction (no weird 358° turns and such).
+    # wrap_to_pi makes sure the error is the smallest-turn direction (no 358° turns).
     heading_error = wrap_to_pi(target_angle - yaw_rad)
 
     # Convert heading error into a steering command.
@@ -479,8 +479,8 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
                 # corridor?" specifically. This is the "check whether a car
                 # is in its way to swerve" gap, raised on 2026-09-08 and
                 # flagged on 2026-09-18 as the one
-                # traffic-related addition promoted into Week 3. Kept
-                # observational this week, same as the drivability check
+                # traffic-related addition taken on at this stage. Kept
+                # observational, same as the drivability check
                 # above: it does not gate braking or steering.
                 if speed_state.get("monitor_vehicle_occupancy", True):
                     occupancy_actors = gather_occupancy_actors(world, vehicle)
@@ -536,7 +536,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
     # - if we stop due to hazard, we hold position without jitter
     # - once hazard clears, smoothly transition back to cruise
     #
-    # NOTE: we keep your existing braking math (trigger distance, brake_target, ramp smoothing)
+    # NOTE: we keep the existing braking math (trigger distance, brake_target, ramp smoothing)
     # exactly the same, but we decide who "owns" the throttle/brake using a simple mode variable.
 
     # Always compute these so telemetry return stays consistent:
@@ -1044,7 +1044,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
         # If hazard is active, throttle is fully suppressed (no fighting)
         throttle_cmd = 0.0
 
-        # Apply ramped brake (your same ramp logic)
+        # Apply ramped brake (same ramp logic)
         speed_state["brake_prev"] = b_new
         brake_cmd = b_new
         
@@ -1081,7 +1081,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
 
         throttle_cmd = 0.0
 
-        # Ramp brake down toward 0 using your ramp_down_per_s
+        # Ramp brake down toward 0 using ramp_down_per_s
         b_prev = speed_state.get("brake_prev", 0.0)
         b_new = max(0.0, b_prev - ramp_down_per_s * fixed_dt)
         speed_state["brake_prev"] = b_new
@@ -1154,7 +1154,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
         # Actual commands applied this tick (for terminal dashboard logging):
         "throttle_cmd": throttle_cmd,
         "brake_cmd": brake_cmd,
-        "brake_prev_state": b_new,  # ramped brake state (this is what you were tuning)
+        "brake_prev_state": b_new,  # ramped brake state (the tuned quantity)
 
         "cone_yaw_deg": cone_yaw_deg,       # current yaw/rotation of the hazard detection cone based on steering (steering-aware hazard detection)
         "cone_half_angle_deg": cone_half,   # current half-angle of the hazard detection cone (steering-aware hazard detection)
@@ -1166,7 +1166,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
         "brake_profile": brake_profile,
 
         # World-frame pose, reusing the `tf` already read above -- added for
-        # Week 3 Workstream 3 (trajectory-visualization tooling), which needs
+        # the trajectory-visualization tooling, which needs
         # a controller-independent per-tick pose record. No new CARLA calls.
         "pos_x_m": loc.x,
         "pos_y_m": loc.y,

@@ -1,6 +1,6 @@
 """experiments/exp22_swerve_into_occupied_lane_wide.py
 
-Follow-up to test21: Quentin raised a real concern -- test21 used a swerve
+Follow-up to test21, testing a confound: test21 used a swerve
 offset (1.98m) not much larger than the swept-path tube's own half-width
 (~1.38m: ego_half_width_m 1.082 + pedestrian_radius_m 0.3), so a full stop
 there could plausibly be explained by the swept-path tube itself brushing

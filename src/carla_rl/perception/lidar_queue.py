@@ -11,7 +11,7 @@ import queue
 
 def get_latest_lidar_frame(lidar_queue, *, last_lidar_frame, last_lidar_tick, t):
     """
-    Step logic (same as your in-main code):
+    Step logic (same as the original inline loop):
     - Drain the queue to get the most recent frame available right now.
     - If no new frame arrived this tick, keep using last_lidar_frame.
     - Track last_lidar_tick for debugging/analysis.

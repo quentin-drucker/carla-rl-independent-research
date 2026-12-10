@@ -1,7 +1,6 @@
 """experiments/exp24_chrono_backend_smoke.py
 
-Week 4 (Chrono feasibility):
-the smallest non-interactive, backend-selectable smoke test for CARLA
+Chrono feasibility: the smallest non-interactive, backend-selectable smoke test for CARLA
 0.9.16's built-in Chrono vehicle physics.
 
 One run = one backend:
@@ -9,7 +8,7 @@ One run = one backend:
     python -X utf8 -m carla_rl.experiments.exp24_chrono_backend_smoke --backend chrono
 
 Both backends run the identical predeclared timeline on Town04_Opt spawn 242
-(the Week 3 braking/throttle location), ClearNoon weather (set explicitly),
+(the exp09/exp12 braking and throttle location), ClearNoon weather (set explicitly),
 synchronous 0.02 s stepping:
 
     settle_before_enable (1 s, brake held)
@@ -247,7 +246,7 @@ def main(argv=None):
         return 2
 
     # Never start from a world left in synchronous mode by a crashed script
-    # (Week 3 occupancy finding): load_world could stall.
+    # (found during the occupancy tests): load_world could stall.
     current = client.get_world()
     if current.get_settings().synchronous_mode:
         print("[test24] world was left in synchronous mode; restoring async before loading map")

@@ -1,6 +1,6 @@
 """
 experiments/exp14_trajectory_visualization.py
-Quentin | Week 3 Workstream 3.2/3.3 (trajectory-visualization tooling).
+Trajectory-visualization tooling: fixed-condition repeats plus a positive control.
 
 Runs the EXISTING scripted/classical controller (test3's run_scenario(),
 completely unmodified in its control logic) under identical fixed
@@ -12,8 +12,8 @@ via trajectory_recording.TrajectoryRecorder, then renders:
 
 Positive control: one run with a materially different walker_side, so the
 plot should visibly separate it from the fixed-condition repeats -- this is
-the check the plan's 3.3 explicitly asks for ("a known changed
-configuration produces a correctly distinguishable trajectory"), not a
+the check that a known changed configuration produces a correctly
+distinguishable trajectory, not a
 second real experiment.
 
 Usage:
@@ -123,7 +123,7 @@ def main():
     # pedestrian starts from) -- found live while inspecting the first
     # overlay plot. A commanded lateral offset is the config change that
     # should visibly separate the EGO's own trajectory, which is what the
-    # plan's 3.3 success criterion is actually about.
+    # positive control is meant to test.
     swerve_cfg = _base_config("traj_positive_control_swerve")
     run_specs.append(("positive_control_swerve", swerve_cfg, build_evasive_offset_fn(peak_offset_m=2.5)))
 
@@ -143,9 +143,9 @@ def main():
     overlay_path = os.path.join(out_dir, "overlay.png")
     timeseries_path = os.path.join(out_dir, "timeseries.png")
     render_overlay_figure(prepared, labels, save_path=overlay_path,
-                           title="Week 3 Workstream 3.3: fixed-condition repeats + positive control")
+                           title="Fixed-condition repeats + positive control")
     render_time_series_panel(prepared, labels, save_path=timeseries_path,
-                              title="Week 3 Workstream 3.3: fixed-condition repeats + positive control")
+                              title="Fixed-condition repeats + positive control")
 
     print(f"[trajectory_viz] overlay plot -> {overlay_path}")
     print(f"[trajectory_viz] time-series plot -> {timeseries_path}")

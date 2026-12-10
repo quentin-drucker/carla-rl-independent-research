@@ -178,7 +178,7 @@ class SafetyAndDynamicsTests(unittest.TestCase):
 
     def test_low_speed_snap_excluded_from_peak_decel_and_jerk(self):
         def accel(t, v, a):
-            return -27.0 if 0.0 < v < 5.0 else a  # injected Week-3-style snap
+            return -27.0 if 0.0 < v < 5.0 else a  # injected low-speed stopping snap
         m = compute_encounter_metrics(_trace(N_FULL, speed_fn=_brake_speed, accel_override=accel),
                                       onset_time_s=ONSET_S, protocol=PROTOCOL)
         self.assertAlmostEqual(m.peak_decel_normal_speed_mps2, -8.0, delta=0.01)

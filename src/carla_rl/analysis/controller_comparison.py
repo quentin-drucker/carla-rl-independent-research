@@ -1,6 +1,6 @@
 """analysis/controller_comparison.py
 
-SAC versus the four fixed brake profiles on last semester's 200-scenario
+SAC versus the four fixed brake profiles on the spring 2026 200-scenario
 matched grid, everything scored by the SAME common encounter protocol
 (Phase 1 follow-up, 2026-10-05). Offline: reads saved evidence only.
 

@@ -1,6 +1,5 @@
 """
 geometry/avoidability.py
-Quentin | Junior Spring Research, 2026.
 
 Computes whether a collision is physically avoidable given a ScenarioConfig.
 
@@ -40,7 +39,7 @@ from carla_rl.scenarios.scenario_config import ScenarioConfig
 
 A_MAX_DEFAULT       = 3.5  # m/s²  effective system a_max, validated vs sweep data
 BORDERLINE_MARGIN_M = 8.0  # m     margin band where label is uncertain
-FAR_CROSS_LANE_M    = 3.3  # m     single lane width (Town04, user-measured)
+FAR_CROSS_LANE_M    = 3.3  # m     single lane width (Town04, measured)
                             #       far-cross ped must walk this far to clear ego's lane
 
 

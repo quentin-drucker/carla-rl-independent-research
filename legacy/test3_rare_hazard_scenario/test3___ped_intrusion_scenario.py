@@ -1,6 +1,5 @@
 """
 test3___ped_intrusion_scenario.py
-Quentin | Junior Spring Research, 2026.
 
 Goal:
 - Repeatable "rare scenario" on Town04_Opt.

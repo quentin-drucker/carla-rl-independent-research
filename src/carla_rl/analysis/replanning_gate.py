@@ -1,6 +1,6 @@
 """analysis/replanning_gate.py
 
-Week 7 scenario gate: does a scripted controller that re-decides after the
+Replanning gate: does a scripted controller that re-decides after the
 pedestrian changes behavior beat every onset-fixed maneuver somewhere?
 
 Input: rl_encounter_eval folders from rl/eval_encounters.py --suite test26
@@ -112,7 +112,7 @@ def _cell(r) -> str:
 
 
 def report(table, controllers, *, fixed, replanner) -> str:
-    out = ["# Week 7 replanning gate", ""]
+    out = ["# Replanning gate", ""]
     for version, key in SAFETY_KEYS.items():
         out += [f"## Gate, protocol {version} ({key})", "",
                 "| Pair | Cases | Separating | Replanner safe in both | Strong wins | Replanner fails where a fixed option is safe | PASS |",
@@ -153,7 +153,7 @@ def report(table, controllers, *, fixed, replanner) -> str:
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="Week 7 replanning gate (see docstring)")
+    p = argparse.ArgumentParser(description="Replanning gate (see docstring)")
     p.add_argument("dirs", nargs="+")
     p.add_argument("--replanner", default="rule_pass_behind_per_tick")
     p.add_argument("--out")

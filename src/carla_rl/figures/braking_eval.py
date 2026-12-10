@@ -1,6 +1,5 @@
 """
 figures/braking_eval.py
-Quentin | Junior Spring Research, 2026.
 
 Reads eval_results.csv (produced by rl/eval_braking.py) and generates four figures
 showing what the SAC agent is doing across the randomized evaluation scenarios.

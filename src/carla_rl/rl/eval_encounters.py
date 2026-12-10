@@ -24,7 +24,7 @@ Steering mode (Phase 2): --steer-commit per_tick|lock_at_onset builds the
 environment in steering mode. --fixed-u replaces the model with a constant
 [--fixed-brake, u] action, one episode per u; with --parity-with <test26
 sweep> each episode is compared with the scripted run of the same case and
-the exit code is 1 on any difference (step 4 gate 3).
+the exit code is 1 on any difference (parity check).
 
 Usage (CARLA running with default physics; from the repo root in the venv):
     python -X utf8 -m carla_rl.rl.eval_encounters --model sac_v3_1600k --suite sweep \
@@ -396,7 +396,7 @@ def main(argv=None):
             "fixed_brake": args.fixed_brake if (args.fixed_u or args.scripted_aim) else None,
             "fixed_u": args.fixed_u, "scripted_aim": args.scripted_aim, "parity_with": args.parity_with,
             "physics_backend": BACKEND_DEFAULT,
-            "physics_backend_note": "CARLA default vehicle physics; Chrono never enabled (Week 4 decision).",
+            "physics_backend_note": "CARLA default vehicle physics; Chrono never enabled.",
             "carla_client_version": client_v, "carla_server_version": server_v,
             "collision_signal": args.collision_signal,
             "collision_signal_note": "env reward/termination only; outcomes come from encounter_metrics",

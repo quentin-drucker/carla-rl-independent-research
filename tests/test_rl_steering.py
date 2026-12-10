@@ -33,7 +33,7 @@ ORIGIN, RIGHT = (100.0, 50.0), (0.0, -1.0)
 
 def passage(pedestrian_lateral_m=0.0):
     """The measured Town04 road: 4 lanes, pedestrian in the ego's lane by default.
-    Edges about -3.87 / +7.42 m, as in the live step 1 runs."""
+    Edges about -3.87 / +7.42 m, as in the first live runs."""
     return compute_passage(lambda lat: -5.25 <= lat <= 8.80, [Obstacle(pedestrian_lateral_m)])
 
 
@@ -277,7 +277,7 @@ class RewardOrderingTests(unittest.TestCase):
         self.assertGreater(gentle, violent)
 
     def test_comfort_is_small_next_to_safety(self):
-        # A slam brake with the worst jerk and lateral acceleration seen in step 1, for 2 s.
+        # A slam brake with the worst jerk and lateral acceleration seen in the first live runs, for 2 s.
         harsh_two_seconds = 100 * reward(jerk_mps3=770.0, lateral_accel_mps2=26.0)[1]["r_comfort"]
         self.assertGreater(harsh_two_seconds, -SteeringRewardConfig().w_contact)
         self.assertLess(harsh_two_seconds, 0.0)

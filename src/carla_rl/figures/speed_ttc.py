@@ -1,6 +1,5 @@
 """
 figures/speed_ttc.py
-Quentin | Junior Spring Research, 2026.
 
 5-panel Speed vs TTC figure: SAC (800k) + 4 hand-designed braking profiles.
 Each panel = one controller. Physics avoidability boundary overlaid on every panel.

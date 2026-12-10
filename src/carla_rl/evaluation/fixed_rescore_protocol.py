@@ -1,7 +1,7 @@
 """
 evaluation/fixed_rescore_protocol.py
 
-Pure helpers for re-running last semester's fixed-profile matched sweep with
+Pure helpers for re-running the spring 2026 fixed-profile matched sweep with
 trace recording and scoring it with the common encounter protocol (Phase 1
 follow-up, 2026-10-05). Used by experiments/exp27_fixed_profile_rescore.py.
 

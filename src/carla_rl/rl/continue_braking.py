@@ -1,6 +1,5 @@
 """
 rl/continue_braking.py
-Quentin | Junior Spring Research, 2026.
 
 Continues training an existing SAC model for additional steps.
 Loads sac_aeb_rand_800k and trains for another 800k steps -> 1.6M total.

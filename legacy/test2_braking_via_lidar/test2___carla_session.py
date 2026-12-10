@@ -38,7 +38,7 @@ def enable_sync_mode(world, *, fixed_dt):
 
 def restore_async_mode(world):
     # restore world settings back to normal async mode
-    # (CARLA gets weird if you leave sync on and then run other scripts)
+    # (CARLA misbehaves for later scripts if synchronous mode is left on)
     settings = world.get_settings()
     settings.synchronous_mode = False
     settings.fixed_delta_seconds = None

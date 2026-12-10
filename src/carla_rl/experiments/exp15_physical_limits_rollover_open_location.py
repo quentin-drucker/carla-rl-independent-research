@@ -1,6 +1,6 @@
 """experiments/exp15_physical_limits_rollover_open_location.py
 
-Week 3, Workstream 2.3 follow-up: repeats the rollover/flip boundary
+Follow-up to test11: repeats the rollover/flip boundary
 substudy (test11) at an open, unobstructed location, per the explicit
 remaining gate test11 itself recorded -- at the standard highway spawn
 (SPAWN_INDEX=242, Town04_Opt), every case at 60mph+ ran off the paved

@@ -1,6 +1,5 @@
 """
 analysis/validate_avoidability.py
-Quentin | Junior Spring Research, 2026.
 
 Cross-validates geometry/avoidability.py predictions against actual sweep results.
 

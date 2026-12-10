@@ -1,7 +1,7 @@
 """experiments/exp17_stationary_pedestrian_swerve.py
 
 Tests swerving around a STATIONARY pedestrian standing in the ego's
-original lane, then merging back -- the simpler case Quentin asked for
+original lane, then merging back -- the simpler case run
 after test16's far-crossing pedestrian produced an undetected collision
 (root cause: a fixed, guessed peak_offset_m that happened to undershoot
 where the pedestrian actually was).

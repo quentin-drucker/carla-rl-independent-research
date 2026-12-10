@@ -1,7 +1,7 @@
 """sim/vehicle_occupancy.py
 
 Conservative dynamic-actor occupancy check for candidate lateral paths
-(commanded offset / swept transition corridors) -- Week 3 Workstream 1.2.
+(commanded offset / swept transition corridors).
 
 This is deliberately separate from LiDAR clearance (perception/lidar_processing.py) and
 map drivability (sim/map_drivability.py):

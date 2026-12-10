@@ -1,6 +1,5 @@
 """
 figures/unified_comparison.py
-Quentin | Junior Spring Research, 2026.
 
 Unified head-to-head comparison of SAC vs the four hand-designed braking
 profiles on IDENTICAL scenario configs (same 48 runs from scenarios/sweep.py).

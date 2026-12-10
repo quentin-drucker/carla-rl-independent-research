@@ -1,6 +1,6 @@
 """experiments/exp12_physical_limits_throttle_brake.py
 
-Week 3, Workstream 2.5: the throttle/brake symmetry substudy of the
+The throttle/brake symmetry substudy of the
 connected vehicle physical-limits suite -- the last of the four
 substudies. Answers the Sep 22 question directly: does an equal
 [0,1] throttle and brake command produce equal physical magnitude?
@@ -28,7 +28,7 @@ Design:
 
 Explicitly not claiming: which direction (throttle vs. brake) is
 "better" -- only whether equal numeric commands produce comparable
-physical magnitudes, per the plan's RL-design framing.
+physical magnitudes, which is what matters for the RL action design.
 
 Usage (CARLA must already be running):
     python -X utf8 -m carla_rl.experiments.exp12_physical_limits_throttle_brake

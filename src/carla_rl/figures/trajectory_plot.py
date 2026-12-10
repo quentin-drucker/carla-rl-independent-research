@@ -1,7 +1,7 @@
 """
 figures/trajectory_plot.py
 
-Week 3 Workstream 3.2/3.3: fixed-condition overlay MVP for the trajectory
+Fixed-condition overlay for the trajectory
 records built by evaluation/trajectory_recording.py / written via evaluation/trace_schema.py.
 
 Split deliberately into two layers, same reasoning as evaluation/physics_harness.py's

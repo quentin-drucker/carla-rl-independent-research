@@ -1,6 +1,5 @@
 """
 figures/braking_summary.py
-Quentin | Junior Spring Research, 2026.
 
 Single presentation-ready figure summarizing SAC v2 vs four hand-designed
 braking profiles across the matched 200-scenario sweep.

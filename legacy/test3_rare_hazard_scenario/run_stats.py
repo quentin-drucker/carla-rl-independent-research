@@ -13,7 +13,7 @@ from math_utils import mps_to_mph
 
 def init_run_stats():
     # Step 5: update run metrics (stats)
-    # (kept as the same fields your main script uses)
+    # (kept as the same fields the main script uses)
     return {
         "ticks": 0,
 

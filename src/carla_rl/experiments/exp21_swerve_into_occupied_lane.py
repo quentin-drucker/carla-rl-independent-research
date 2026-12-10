@@ -1,6 +1,6 @@
 """experiments/exp21_swerve_into_occupied_lane.py
 
-test13 (2026-09-27, Week 3 Workstream 1.2) validated candidate-path vehicle
+test13 (2026-09-27) validated candidate-path vehicle
 occupancy as OBSERVATIONAL TELEMETRY ONLY -- it explicitly did not gate
 braking or steering. Now that use_swept_path_clearance_override actually
 reads transition_path_occupancy/commanded_path_occupancy to decide whether

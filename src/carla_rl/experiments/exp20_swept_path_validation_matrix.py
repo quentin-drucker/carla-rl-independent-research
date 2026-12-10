@@ -1,6 +1,6 @@
 """experiments/exp20_swept_path_validation_matrix.py
 
-Week 3: a small validation matrix for the ego-rooted swept-path clearance
+A small validation matrix for the ego-rooted swept-path clearance
 experiment (geometry/swept_path_clearance.py / geometry/oriented_clearance.py, wired opt-in
 via use_swept_path_clearance_override). test18 and test19 each demonstrated ONE
 configuration; this exercises several axes at once so a working case isn't

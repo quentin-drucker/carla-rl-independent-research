@@ -2,9 +2,9 @@
 evaluation/trace_schema.py
 
 A controller-independent, per-tick trace record shared by:
-  - the Week 3 vehicle physical-limits test suite (steering lock, rollover,
+  - the vehicle physical-limits test suite (steering lock, rollover,
     braking, throttle/brake response), and
-  - the planned trajectory-visualization tooling (Workstream 3), so both
+  - the trajectory-visualization tooling, so both
     consume the same tick format instead of two divergent schemas.
 
 Design intent:
@@ -81,8 +81,8 @@ class TraceTick:
     applied_brake: Optional[float] = None
     applied_steer: Optional[float] = None
     # Signed route-relative lateral offset commanded by the controller this
-    # tick (route-right-positive), distinct from applied_steer -- the plan's
-    # Workstream 3.1 lists these as two separate quantities: a controller's
+    # tick (route-right-positive), distinct from applied_steer -- these are
+    # two separate quantities: a controller's
     # high-level lateral TARGET vs. the low-level steer angle used to chase
     # it. None outside a scenario run with an active lateral_offset_fn.
     requested_lateral_offset_m: Optional[float] = None
@@ -123,10 +123,10 @@ class TraceTick:
     event_marker: Optional[str] = None
 
     # ------------------------------------------------------------------
-    # Raw actor-getter state (added Week 4, Chrono feasibility). Logged
+    # Raw actor-getter state (added for the Chrono feasibility test). Logged
     # alongside the finite-difference accel_mps2/yaw_rate_dps above, not
     # instead of them: whether CARLA's own getters stay trustworthy under
-    # a different physics backend is itself part of the Week 4 audit, so
+    # a different physics backend is itself part of that test, so
     # both views are kept for comparison. None when not captured.
     # ------------------------------------------------------------------
     vel_z_mps: Optional[float] = None
@@ -179,10 +179,10 @@ class PhysicsRunManifest:
     # field for every test family.
 
     physics_backend: Optional[str] = None
-    # Vehicle-physics backend in effect for the recorded ticks (Week 4):
+    # Vehicle-physics backend in effect for the recorded ticks:
     # "default", "chrono", or a failure label from
     # physics_backend.resolve_recorded_backend(). None = not recorded --
-    # every pre-Week-4 manifest, all of which used CARLA default physics.
+    # every manifest older than this field, all of which used CARLA default physics.
     # Kept top-level (not inside `parameters`) so default and Chrono
     # evidence can never be mixed silently.
 
@@ -191,7 +191,7 @@ class PhysicsRunManifest:
 
     def to_json(self, path: str, *, overwrite: bool = True) -> None:
         """overwrite=False refuses to replace an existing file (same rule as
-        write_trace_csv); the default keeps the Week 3 callers' behavior."""
+        write_trace_csv); the default keeps the original callers' behavior."""
         parent = os.path.dirname(path)
         if parent:
             os.makedirs(parent, exist_ok=True)

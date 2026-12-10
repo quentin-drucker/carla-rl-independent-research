@@ -53,7 +53,7 @@ from gymnasium.spaces import Box
 # ---------------------------------------------------------------------------
 # CARLA PythonAPI path setup (mirrors test3 script)
 # ---------------------------------------------------------------------------
-CARLA_ROOT = r"C:\Users\qdruc\OneDrive\Desktop\CARLA_0.9.16"
+CARLA_ROOT = os.environ.get("CARLA_ROOT", os.path.join(os.path.expanduser("~"), "OneDrive", "Desktop", "CARLA_0.9.16"))
 for _p in [
     os.path.join(CARLA_ROOT, "PythonAPI"),
     os.path.join(CARLA_ROOT, "PythonAPI", "carla"),

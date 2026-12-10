@@ -196,9 +196,9 @@ class ValidateChronoConfigTests(unittest.TestCase):
 
 class ServerChronoFlagTests(unittest.TestCase):
     def test_detects_flag_in_real_windows_cmdlines(self):
-        # Exactly the two command lines observed live on 2026-10-01.
+        # The two command lines observed live on 2026-10-01 (install folder shortened).
         self.assertTrue(cmdline_has_chrono_flag(
-            '"C:\\Users\\qdruc\\OneDrive\\Desktop\\CARLA_0.9.16\\CarlaUE4.exe" --chrono '))
+            '"C:\\...\\CARLA_0.9.16\\CarlaUE4.exe" --chrono '))
         self.assertTrue(cmdline_has_chrono_flag(
             '"C:\\...\\CarlaUE4-Win64-Shipping.exe" CarlaUE4 --chrono'))
 

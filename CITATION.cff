@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, the trained models or the results, please cite it as below."
+title: "Safety-Focused Reinforcement Learning for Autonomous Driving via Parameterized Rare-Hazard Scenarios in CARLA"
+type: software
+authors:
+  - family-names: Drucker
+    given-names: Quentin
+    affiliation: Connecticut College
+version: 1.0.0
+date-released: 2026-12-09
+license: MIT
+repository-code: "https://github.com/quentin-drucker/carla-rl-independent-research"
+abstract: >-
+  A parameterized CARLA framework that stages rare pedestrian hazards along city circuits and scores any
+  emergency controller on the same seeded encounters, used to test whether a Soft Actor-Critic policy that
+  jointly chooses braking and a lateral escape improves on braking alone and on a simple geometric rule.
+  Evaluation is held-out, paired by encounter, and reported per training seed.
+keywords:
+  - reinforcement learning
+  - autonomous driving
+  - CARLA
+  - soft actor-critic
+  - pedestrian safety
+  - emergency braking
+  - simulation

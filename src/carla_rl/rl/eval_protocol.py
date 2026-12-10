@@ -84,7 +84,7 @@ def window_decision(
 
     The env's own `terminated` is deliberately ignored: a collision, the
     first full stop, or a far-cross pedestrian clearing the road must not cut
-    the observation window short (MASTER known problems #1 and #2). The
+    the observation window short (two known problems of the earlier protocol). The
     episode runs until onset + horizon (plus one tick, so the window's end is
     sampled) AND until the legacy episode has ended (so the audit label is
     exact; ticks past the window never affect the metrics), or until the env

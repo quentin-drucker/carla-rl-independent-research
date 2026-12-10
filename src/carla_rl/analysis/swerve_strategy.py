@@ -1,7 +1,7 @@
 """analysis/swerve_strategy.py
 
 How does the policy choose to swerve left, swerve right, or just brake, and does it choose the same way when the
-same encounter is repeated? (Izmirli, Nov 10; Week 10 Priority 2/3.)
+same encounter is repeated?
 
 Reads the circuit runs of the side-balanced models and the rule: w9_sidebal (repeat 1) and w10_repeat (repeats 2, 3).
 For each encounter, takes the mean action over the first WINDOW_S seconds after onset (first `triggered` tick in
@@ -176,7 +176,7 @@ def drivers(rows):
               and r["strategy"] in ("left", "right")]
         print(f"  {NAMES[c]:11s} {pct_str(sum(r['strategy'] == behind_side[r['walker']] for r in mv), len(mv))}")
 
-    print("\nWalker speed (Izmirli's slow vs fast): pass-behind share by scripted walking speed")
+    print("\nWalker speed (slow vs fast): pass-behind share by scripted walking speed")
     speeds = sorted({r["walker_speed_mps"] for r in rows if r["walker"] in behind_side})
     for c in CONTROLLERS:
         parts = []

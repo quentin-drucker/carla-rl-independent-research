@@ -2,7 +2,7 @@
 
 Safety-focused reinforcement learning for autonomous driving in the
 [CARLA](https://carla.org/) 0.9.16 simulator. Independent research by Quentin Drucker at
-Connecticut College (2026), advised by Prof. Ozgur Izmirli.
+Connecticut College (2026).
 
 **Paper:** [*Safety-Focused Reinforcement Learning for Autonomous Driving via Parameterized
 Rare-Hazard Scenarios in CARLA*](docs/paper.pdf) (PDF, December 2026). It covers the method,

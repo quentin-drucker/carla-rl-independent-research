@@ -66,7 +66,7 @@ ACTIVE_PATH_COMMIT_TICKS_REQ = 5
 # -------------------------------------------------
 def limit_steer_rate(steer_cmd, speed_state, fixed_dt):
     """Week 11 realism (opt-in): the applied steer may change by at most speed_state["steer_rate_limit_per_s"]
-    per second (a slow steering rack; Izmirli, Nov 17). Missing/None = no limit (unchanged behavior).
+    per second (a slow steering rack). Missing/None = no limit (unchanged behavior).
     Remembers the applied steer in speed_state["steer_prev"]; the first tick of an episode is not limited."""
     rate = speed_state.get("steer_rate_limit_per_s")
     prev = speed_state.get("steer_prev")
@@ -477,8 +477,8 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
                 # return sitting in this corridor right now?" -- neither
                 # answers "is another VEHICLE currently occupying this
                 # corridor?" specifically. This is the "check whether a car
-                # is in its way to swerve" gap the advisor raised
-                # (2026-09-08) and Quentin flagged (2026-09-18) as the one
+                # is in its way to swerve" gap, raised on 2026-09-08 and
+                # flagged on 2026-09-18 as the one
                 # traffic-related addition promoted into Week 3. Kept
                 # observational this week, same as the drivability check
                 # above: it does not gate braking or steering.

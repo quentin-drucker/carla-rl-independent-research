@@ -247,7 +247,7 @@ def main(argv=None):
         return 2
 
     # Never start from a world left in synchronous mode by a crashed script
-    # (MASTER summary, Week 3 occupancy finding): load_world could stall.
+    # (Week 3 occupancy finding): load_world could stall.
     current = client.get_world()
     if current.get_settings().synchronous_mode:
         print("[test24] world was left in synchronous mode; restoring async before loading map")

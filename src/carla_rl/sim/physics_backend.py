@@ -405,7 +405,7 @@ SETTLE_AFTER_ENABLE = ControlPhase("settle_after_enable", 1.0, brake=1.0)
 # The measured sequence: acceleration, a modest steer doublet (right then
 # left, so net heading change is ~0 and the car stays in its lane group --
 # right first because the Town04_Opt spawn-242 location has more room to the
-# right; see MASTER summary Week 3 occupancy finding), coast, and braking
+# right; see the Week 3 occupancy finding), coast, and braking
 # with the wheel centred so braking is not confounded by steering.
 #
 # Version 2 (2026-10-01). Version 1 coasted through the steer doublet

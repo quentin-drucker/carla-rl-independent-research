@@ -46,7 +46,7 @@ from pathlib import Path
 LEGACY_RUNS_DIR = Path(__file__).resolve().parents[2] / "artifacts" / "runs" / "legacy_test3_rare_hazard_scenario"
 
 # CARLA path setup must happen before importing scenario modules.
-CARLA_ROOT = r"C:\Users\qdruc\OneDrive\Desktop\CARLA_0.9.16"
+CARLA_ROOT = os.environ.get("CARLA_ROOT", os.path.join(os.path.expanduser("~"), "OneDrive", "Desktop", "CARLA_0.9.16"))
 _carla_pythonapi_root  = os.path.join(CARLA_ROOT, "PythonAPI")
 _carla_pythonapi_carla = os.path.join(CARLA_ROOT, "PythonAPI", "carla")
 if _carla_pythonapi_root not in sys.path:

@@ -28,7 +28,7 @@ import sys
 # -------------------------------------------------
 # CARLA PythonAPI / agents path setup
 # -------------------------------------------------
-CARLA_ROOT = r"C:\Users\qdruc\OneDrive\Desktop\CARLA_0.9.16"
+CARLA_ROOT = os.environ.get("CARLA_ROOT", os.path.join(os.path.expanduser("~"), "OneDrive", "Desktop", "CARLA_0.9.16"))
 
 carla_pythonapi_root = os.path.join(CARLA_ROOT, "PythonAPI")
 carla_pythonapi_carla = os.path.join(CARLA_ROOT, "PythonAPI", "carla")

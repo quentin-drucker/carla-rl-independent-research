@@ -16,4 +16,4 @@ ANALYSIS_DIR = RUNS_DIR / "analysis"
 
 # CARLA 0.9.16 install folder (holds CarlaUE4.exe and PythonAPI/). Set the CARLA_ROOT
 # environment variable to point at your own install.
-CARLA_ROOT = os.environ.get("CARLA_ROOT", r"C:\Users\qdruc\OneDrive\Desktop\CARLA_0.9.16")
+CARLA_ROOT = os.environ.get("CARLA_ROOT", os.path.join(os.path.expanduser("~"), "OneDrive", "Desktop", "CARLA_0.9.16"))

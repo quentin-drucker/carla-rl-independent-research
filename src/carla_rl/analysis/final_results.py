@@ -8,7 +8,10 @@ Writes artifacts/runs/circuit/w12_heldout/final_encounters.csv and prints:
   RQ3 % safe by warning-time tertile (realistic car)
   Comfort: medians on encounters every steering driver (rule + learned seeds) handled safely
 Usage (from the repo root): python -m carla_rl.analysis.final_results
+The supplementary longer-warning check (same plans, 2.25-3.2 s of warning; see the protocol's addendum) is scored the
+same way: python -m carla_rl.analysis.final_results --run-dir artifacts/runs/circuit/w13_longer_warning
 """
+import argparse
 import csv
 import json
 import re
@@ -197,6 +200,11 @@ def determinism():
 
 
 def main():
+    global OUT_DIR
+    p = argparse.ArgumentParser(description="Held-out results table and the planned comparisons.")
+    p.add_argument("--run-dir", type=Path, default=OUT_DIR,
+                   help="folder of run logs; final_encounters.csv is written there (default: the held-out runs)")
+    OUT_DIR = p.parse_args().run_dir
     runs = load_all()
     enc, excluded = encounters(runs)
     print(f"excluded (walking pedestrian blocked, moved < {BLOCK_MIN_M} m in {BLOCK_WINDOW_S} s): "

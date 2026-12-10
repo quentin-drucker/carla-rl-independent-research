@@ -38,7 +38,7 @@ import time
 import numpy as np
 
 from carla_rl.scenarios.circuit import (curve_speed_limit_mps, encounter_done, lane_change_offsets, place_hazards, sample_hazard,
-                     straight_flags, without_backtracking)
+                     straight_flags, without_backtracking, TTC_RANGE_S)
 from carla_rl.evaluation.encounter_metrics import compute_encounter_metrics
 from carla_rl.rl.eval_encounters import PROTOCOL, SCRIPTED_AIMS, _BrakeFirst, _FixedAction, _git, _ScriptedAim, _versions
 from carla_rl.sim.physics_backend import BACKEND_DEFAULT, create_run_dir
@@ -107,6 +107,8 @@ def _parse_args(argv=None):
                    help="with --record: sun height above the horizon (default: CARLA's ClearNoon); ~30 = late afternoon")
     p.add_argument("--record-every-tick", action="store_true",
                    help="with --record: write every sim tick (50 fps instead of 25) so clips can be slowed down smoothly")
+    p.add_argument("--ttc-range", type=float, nargs=2, default=list(TTC_RANGE_S), metavar=("LO", "HI"),
+                   help="onset warning range in s (default stays inside the trained 0.5-1.6; above 1.6 is untrained)")
     p.add_argument("--no-bloom", action="store_true",
                    help="with --record: turn off the camera's bloom and lens flare (debug lines stop glowing)")
     args = p.parse_args(argv)
@@ -190,7 +192,7 @@ def plan_hazards(route_wps, args):
     _, yaws, _ = route_geometry(route_wps, [p[:2] for p in pts])
     plan = []
     for i, pos in enumerate(positions):
-        h = sample_hazard(rng)
+        h = sample_hazard(rng, args.ttc_range)
         cfg = baseline_scenario_config(args.mph, round(h["ttc_s"], 2), walker=h["walker"],
                                        run_id=f"hz{i:02d}_{h['walker']}_ttc{h['ttc_s']:.2f}")
         cfg.encounter_distance_m, cfg.sim_seconds = pos, 1e6  # the episode is the whole circuit

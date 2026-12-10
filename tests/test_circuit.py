@@ -113,6 +113,13 @@ class SampleHazardTests(unittest.TestCase):
         self.assertEqual({h["walker"] for h in hz}, {"right_edge", "left_edge", "stationary"})
         self.assertTrue(all(0.6 <= h["ttc_s"] <= 1.5 for h in hz))
 
+    def test_longer_warning_keeps_the_same_walkers(self):
+        a, b = random.Random(4), random.Random(4)
+        default = [sample_hazard(a) for _ in range(20)]
+        longer = [sample_hazard(b, (2.25, 3.2)) for _ in range(20)]
+        self.assertEqual([h["walker"] for h in default], [h["walker"] for h in longer])
+        self.assertTrue(all(2.25 <= h["ttc_s"] <= 3.2 for h in longer))
+
 
 class EncounterDoneTests(unittest.TestCase):
     def test_waits_for_the_window_and_the_return_then_times_out(self):

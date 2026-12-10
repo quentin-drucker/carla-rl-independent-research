@@ -49,3 +49,25 @@ seeds, not between repeat runs.
 - Report whatever comes out, including a tie or a loss for the learned policy. Caveats stated once: CARLA's braking is
   weak (~0.33 g realistic car, ~0.48 g default car vs ~0.8 g real); ~1 stuck recovery per run on the realistic car
   (between encounters); retraining on the realistic car did not help (Week 11, 5 seeds).
+
+## Addendum (2026-12-09): longer-warning check
+Added after the held-out results had been reviewed, so it is not part of the plan above and its tests are exploratory.
+Question: are the low held-out percentages a property of the drivers, or of the deliberately late warnings (pedestrians
+9-24 m ahead, inside the realistic car's ~35 m stopping distance)?
+- **Same encounters, more warning.** The same 15 held-out plans, realistic car, 35 mph, with `--ttc-range 2.25 3.2`
+  added to `run_circuit` (default 0.6-1.5 s), which puts the pedestrian about 35-50 m ahead at cruise speed. A plan seed
+  keeps its spots and walkers; only the warning time changes. These warnings lie outside the trained 0.5-1.6 s.
+- **Drivers:** brake only, brake only with 100% brakes, baseline rule, and learned seeds 1-3 (the original final model,
+  chosen before running, not by score). One run per plan and driver, e.g.
+  `python -u -X utf8 -m carla_rl.scenarios.run_circuit --map Town05_Opt --laps 2 --hazards-per-lap 4 --seed 4
+  --steer-commit per_tick --ttc-range 2.25 3.2 --steer-rate-limit 4.0 --max-brake 0.75 --max-steer-angle 35
+  --tire-friction 1.2 --model artifacts/final_models/steering_policy_seed1/final_model.zip`
+  (logs named as in the main test, in `artifacts/runs/circuit/w13_longer_warning/`).
+- **Analysis:** `python -m carla_rl.analysis.final_results --run-dir artifacts/runs/circuit/w13_longer_warning` writes
+  `final_encounters.csv` there (tracked); chart: `final_longer_warning.png` from `figures/final_figures.py`. The same
+  blocked-pedestrian encounter is excluded, leaving 87.
+- **Result:** brake only 98.9% (both variants), learned 98.5% (97.7-98.9%), rule 90.8%. No driver touched a pedestrian;
+  every failure was leaving the road. One Town02 encounter was failed by every driver (stopped, a wheel ~0.5 m over the
+  edge). The rule's seven further failures were ~4 m swerves off the road in Town10HD where braking alone sufficed:
+  seeds 1 and 2 were safer than the rule in 7 encounters and less safe in none (exact McNemar p = 0.016); seed 3 was
+  safer in 7 and less safe in 1 (p = 0.07); no seed differed from brake only.

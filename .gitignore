@@ -56,11 +56,15 @@ artifacts/runs/steering_train/
 artifacts/runs/fixed_profile_rescore/
 artifacts/runs/legacy_ego_camera/
 
-# City-circuit runs: per-hazard traces. The final held-out results table is kept.
+# City-circuit runs: per-hazard traces. The results tables of the held-out test and of its longer-warning
+# check are kept.
 artifacts/runs/circuit/*
 !artifacts/runs/circuit/w12_heldout/
 artifacts/runs/circuit/w12_heldout/*
 !artifacts/runs/circuit/w12_heldout/final_encounters.csv
+!artifacts/runs/circuit/w13_longer_warning/
+artifacts/runs/circuit/w13_longer_warning/*
+!artifacts/runs/circuit/w13_longer_warning/final_encounters.csv
 
 # Recorded demo videos and raw town screenshots.
 artifacts/videos/

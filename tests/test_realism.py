@@ -1,4 +1,4 @@
-"""Week 11 realism options: steering rate limit, brake cap, their plumbing; all off by default."""
+"""Realism options: steering rate limit, brake cap, their plumbing; all off by default."""
 import json
 import os
 import sys

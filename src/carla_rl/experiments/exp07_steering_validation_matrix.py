@@ -1,6 +1,6 @@
 """experiments/exp07_steering_validation_matrix.py
 
-Week 2 plan step 4: a small, fixed, deterministic validation matrix for the
+A small, fixed, deterministic validation matrix for the
 scripted pedestrian-avoidance maneuver -- NOT a random sweep and NOT an RL
 policy comparison. This is a feasibility study of the maneuver + hazard-based
 recovery + map-drivability check built earlier this week.
@@ -24,7 +24,7 @@ brake-vs-steering interaction observed manually before this run).
 
 Uses a fixed, recorded random_seed for provenance even though this
 scenario has no actual randomness (scripted walker, no RNG draws) --
-recorded per the plan's "Seed: Fixed and recorded" matrix column.
+recorded so every run is reproducible.
 
 Run CARLA (windowed, so you can watch), then from the repo root:
 
@@ -73,8 +73,8 @@ class ValidationObserver(CorridorConsoleObserver):
     makes it a first-class, automatically-flagged row in the summary table
     so a future change to hazard governance can't silently reintroduce it.
 
-    Full skid/ABS/tire-dynamics analysis is out of scope this week
-    (explicitly deferred in the Week 2 plan) -- max_abs_steer_cmd is only a
+    Full skid/ABS/tire-dynamics analysis is out of scope here
+    (deliberately deferred) -- max_abs_steer_cmd is only a
     coarse proxy so obviously extreme steering commands stand out.
     """
 

@@ -1,11 +1,11 @@
 """analysis/rl_reaudit.py
 
 Offline analysis of an rl/eval_encounters.py run on the matched grid
-(Phase 1 re-audit of last semester's SAC results). Reads the saved evidence
+(Phase 1 re-audit of the spring 2026 SAC results). Reads the saved evidence
 only; never re-simulates, never overwrites.
 
 For each episode it lines up three labels:
-    archived  -- the outcome in last semester's sac_on_sweep_results.csv;
+    archived  -- the outcome in the spring 2026 sac_on_sweep_results.csv;
     legacy    -- what rl/eval_braking_on_sweep.py's rule gives on THIS run (a
                  reproduction check: agreement with archived means the
                  old pipeline's numbers are reproducible from current code);

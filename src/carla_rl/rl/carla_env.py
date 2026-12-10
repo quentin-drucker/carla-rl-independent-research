@@ -1,6 +1,5 @@
 """
 rl/carla_env.py
-Quentin | Junior Spring Research, 2026.
 
 =============================================================================
 GYMNASIUM ENVIRONMENT WRAPPER — AEB Braking Controller
@@ -160,7 +159,7 @@ JERK_LP_ALPHA         = 0.25
 # ===========================================================================
 
 def apply_car_settings(vehicle, *, tire_friction=None, max_steer_angle_deg=None):
-    """Week 11 realistic car: tire grip on every wheel and full lock on the steered wheels (CARLA's Model 3 turns its
+    """Realistic car: tire grip on every wheel and full lock on the steered wheels (CARLA's Model 3 turns its
     front wheels ~70 deg, a real car ~35-40). None = CARLA's value. Returns the applied physics control, or None."""
     if tire_friction is None and max_steer_angle_deg is None:
         return None
@@ -177,7 +176,7 @@ def apply_car_settings(vehicle, *, tire_friction=None, max_steer_angle_deg=None)
 
 
 def cap_brake(brake, max_brake):
-    """Week 11 realism: the brake the policy/rule/hold commands, capped at max_brake (None = no cap/no command)."""
+    """Realism: the brake the policy/rule/hold commands, capped at max_brake (None = no cap/no command)."""
     return brake if brake is None or max_brake is None else min(brake, max_brake)
 
 
@@ -223,7 +222,7 @@ class CarlaAEBEnv(gymnasium.Env):
                  adds oriented-footprint pedestrian contact in every direction
                  (catches the stationary/far-cross hits the sensor misses).
                  Every component is reported in info either way.
-            steer_commit: None (default) = last semester's braking-only
+            steer_commit: None (default) = the original braking-only
                  environment, unchanged. "per_tick" or "lock_at_onset" turns
                  on the Phase 2 STEERING MODE (rl/steering.py):
                    - action = [brake, u]; observation = 14 values;
@@ -246,7 +245,7 @@ class CarlaAEBEnv(gymnasium.Env):
                  route-relative lateral (e.g. 4.5 = the adjacent lane's far
                  edge, so u = 1 aims at the adjacent lane, not three lanes
                  over). None (default) = the whole drivable road.
-            merge_back: Option A merge-back (control/merge_back.py): once the
+            merge_back: merge-back (control/merge_back.py): once the
                  hazard is confirmed clear behind the car, hazard mode ends
                  (cruise resumes) and the lateral target returns smoothly to
                  the original lane; the policy has no effect from then on.
@@ -260,18 +259,18 @@ class CarlaAEBEnv(gymnasium.Env):
                  trigger_by_line_distance (steering mode): onset when the
                  straight-line distance to the hazard's line falls to
                  speed x TTC (distance driven drifts over a long circuit).
-            raw_inputs (steering mode): input-reduction retrain (Week 10). The
+            raw_inputs (steering mode): input-reduction retrain. The
                  policy sees the pedestrian's CURRENT lateral position, not the
                  predicted one, and the passage is the road alone (no
                  pedestrian zone cut out), for the observation and for the
                  u -> lateral target mapping. False (default) = as before.
-            steer_rate_limit_per_s / max_brake: Week 11 realism limits.
+            steer_rate_limit_per_s / max_brake: realism limits.
                  steer_rate_limit_per_s caps how fast the APPLIED steer command
                  changes (per second, in CARLA steer units; all driving, since it
                  models the car). max_brake caps every brake the policy, the rule or
                  the post-contact hold commands in hazard mode (lane_follow's brake
                  ramp still applies). None (default) = no limit, as before.
-            max_steer_angle_deg / tire_friction: the realistic car (Week 11): full lock
+            max_steer_angle_deg / tire_friction: the realistic car: full lock
                  of the steered wheels in degrees and the tire grip of every wheel
                  (apply_car_settings). tire_friction overrides cfg.road_friction.
                  None (default) = CARLA's car, as before.
@@ -529,7 +528,7 @@ class CarlaAEBEnv(gymnasium.Env):
                 elif not self._hazard_on and self._merge_back_hazard_was_on:
                     # Merge-back took over this tick: release the brake NOW. Without this, lane_follow
                     # debounces the clear for 0.2 s and ramps the brake down at 1/s, which stopped a
-                    # car still rolling past the hazard (Quentin's demo, clip 3, 2026-10-23).
+                    # car still rolling past the hazard (seen in a recorded lap, 2026-10-23).
                     self._speed_state["brake_prev"] = 0.0
                     self._speed_state["hazard_clear_ticks"] = 10 ** 6  # skip the debounce
                 self._merge_back_hazard_was_on = self._hazard_on
@@ -591,7 +590,7 @@ class CarlaAEBEnv(gymnasium.Env):
 
         # --- Collision check (rl/collision_signal.py) -----------------------
         # Sensor: CARLA physics sensor. Missed all 22 pedestrian contacts in the
-        # Week 4 test26 baseline, so it cannot be the only detector.
+        # test26 baseline, so it cannot be the only detector.
         sensor_hit = self._collision_flag["hit"]
         self._collision_flag["hit"] = False
 
@@ -1020,7 +1019,7 @@ class CarlaAEBEnv(gymnasium.Env):
             speed_mps=cfg.walker_speed_mps,
         )
         self._walker_script = None
-        if cfg.walker_script is not None:  # Week 7: behavior that changes after onset
+        if cfg.walker_script is not None:  # behavior that changes after onset
             start_lat, _ = crossing_lateral_offsets_m(side=cfg.walker_side, cross=cfg.walker_cross,
                                                       lane_width_m=LANE_WIDTH_M)
             self._walker_script = WalkerScript(cfg.walker_script, start_lateral_m=start_lat)

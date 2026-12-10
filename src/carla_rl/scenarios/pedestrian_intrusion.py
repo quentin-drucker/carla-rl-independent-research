@@ -1,6 +1,5 @@
 """
 scenarios/pedestrian_intrusion.py
-Quentin | Junior Spring Research, 2026.
 
 Goal:
 - Repeatable "rare scenario" on Town04_Opt.
@@ -303,8 +302,8 @@ def run_scenario(
         other_vehicle_offset_m: If not None, spawns one stationary "other
                     vehicle" actor at the encounter waypoint, shifted this
                     many meters route-right (negative = route-left) of the
-                    route centerline -- for Week 3 Workstream 1.2 candidate-
-                    path occupancy validation (test13). None (default)
+                    route centerline -- for candidate-path occupancy
+                    validation (test13). None (default)
                     spawns no other vehicle, matching every existing caller.
         use_geometric_clearance_override: If True, feeds the pedestrian's
                     live ground-truth world position into lane_follow_step()
@@ -810,8 +809,8 @@ def run_scenario(
                 )
                 telemetry["jerk_mps3"]  = _jerk if triggered else float("nan")
                 telemetry["ttc_s"]      = _ttc_this_tick if _ttc_this_tick != float("inf") else float("nan")
-                # Pedestrian world position -- added for Week 3 Workstream 3
-                # (trajectory-visualization tooling). walker.get_location() is
+                # Pedestrian world position -- added for the
+                # trajectory-visualization tooling. walker.get_location() is
                 # already called elsewhere in this loop for TTC/collision
                 # checks; this is one more read of the same actor, not a new
                 # dependency.

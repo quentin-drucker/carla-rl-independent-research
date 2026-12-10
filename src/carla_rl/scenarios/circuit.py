@@ -1,7 +1,7 @@
 """
 scenarios/circuit.py
 
-Pure pieces of the city circuit (scenarios/run_circuit.py, Week 8, 2026-10-25): the
+Pure pieces of the city circuit (scenarios/run_circuit.py, 2026-10-25): the
 ego drives laps of a city route; pedestrians appear at random points ahead of
 it; each one is an encounter handled by the trained policy plus merge-back,
 after which the car keeps driving to the next one.
@@ -47,7 +47,7 @@ def lane_change_offsets(xy: Sequence[Sequence[float]], lane_yaws_deg: Sequence[f
                         min_step_m: float = 0.25) -> List[float]:
     """Per route point: lateral offset (m, + = right, along the point's lane right vector) that turns the
     route planner's lane changes into smooth ones. The planner steps 1.5-7 m sideways within a few metres
-    (the car swerved at those spots every lap, Quentin 2026-11-01). Each sideways step outside junctions
+    (the car swerved at those spots every lap, 2026-11-01). Each sideways step outside junctions
     (a segment's component across its lane heading > min_step_m) is spread over a smoothstep ramp of up to
     ramp_m centred on it: points before the step move toward the new lane, points after it back toward the
     old. fixed: points whose offset must stay 0 (hazard zones). Neither a ramp nor its offsets enter those or

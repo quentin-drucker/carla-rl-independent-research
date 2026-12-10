@@ -1,8 +1,8 @@
 """
 control/merge_back.py
 
-Return to the original lane after avoiding a hazard ("merge-back", Option A,
-Quentin 2026-10-22). The learned policy decides only the avoidance (brake and
+Return to the original lane after avoiding a hazard ("merge-back",
+2026-10-22). The learned policy decides only the avoidance (brake and
 where to aim); once the hazard is confirmed clear BEHIND the car, the
 classical controller takes over again:
   - hazard mode ends, so lane_follow_step releases the brake and resumes
@@ -12,7 +12,7 @@ classical controller takes over again:
 Same idea as test5's HazardClearRecoveryController (confirm clear, then a
 smooth return), which instead also schedules its own fixed swerve.
 
-Drive on (Quentin, 2026-10-22): a car that has STOPPED beside or before the
+Drive on (2026-10-22): a car that has STOPPED beside or before the
 hazard drives on along its current swerve path once that path is clear of the
 hazard by a margin (now and over the next couple of seconds, so a hazard
 walking toward the path still blocks it). Hazard mode ends and the swerve
@@ -28,7 +28,7 @@ returns to the lane directly, from its actual position, instead of waiting.
 The first, simplest case of choosing a new path when the current one is
 blocked; the swerve path is preferred when both are clear.
 
-After a contact (2026-10-23, Quentin's demo note): the car stops and holds;
+After a contact (2026-10-23): the car stops and holds;
 no drive-on and no return. note_contact() freezes the lateral target and
 keeps hazard mode on; the caller forces full braking.
 

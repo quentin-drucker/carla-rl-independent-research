@@ -207,7 +207,7 @@ def plot_telemetry(
             0.0, 1.0,
             "What this figure shows:\n\n"
             "• speed (mph): the vehicle's actual measured speed over time.\n"
-            "• target (mph): the desired cruise speed set by your controller.\n\n"
+            "• target (mph): the desired cruise speed set by the controller.\n\n"
             "Interpretation:\n"
             "This plot shows how well the longitudinal speed controller\n"
             "tracks the desired speed. Ideally, the solid speed line\n"

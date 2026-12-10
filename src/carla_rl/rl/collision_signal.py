@@ -5,7 +5,7 @@ Per-tick ego-pedestrian collision signal for CarlaAEBEnv (Phase 1, 2026-10-04).
 
 Why this exists -- the environment's reward and termination counted a hit only
 when CARLA's collision sensor fired, or when a proximity fallback fired, and
-that fallback runs only for walker_cross == "near". The Week 4 baseline found
+that fallback runs only for walker_cross == "near". The test26 baseline found
 the sensor reported NO collision in any of 22 pedestrian contacts (test26), so
 stationary and far-cross hits -- and any future hit beside the car while
 steering -- went unpunished and never ended the episode.

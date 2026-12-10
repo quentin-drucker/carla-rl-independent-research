@@ -145,7 +145,7 @@ class SyntheticGeometryTests(unittest.TestCase):
 
 
 class Test26EvidenceTests(unittest.TestCase):
-    """Week 4 test26 traces (CARLA default physics): 22 recorded contacts,
+    """test26 traces (CARLA default physics): 22 recorded contacts,
     17 clear runs, CARLA's sensor silent in all 39."""
 
     @classmethod

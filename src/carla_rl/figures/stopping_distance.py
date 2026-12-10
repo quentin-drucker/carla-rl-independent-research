@@ -1,6 +1,5 @@
 """
 figures/stopping_distance.py
-Quentin | Junior Spring Research, 2026.
 
 Stopping distance reference plot: raw vehicle capability vs effective system
 (including ramp-limiter overhead), over the project's speed range.

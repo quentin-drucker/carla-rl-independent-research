@@ -1,8 +1,8 @@
 """
 rl/steering.py
 
-Pure (no CARLA) pieces of the steering RL environment (Phase 2, Week 5 plan
-step 4a, 2026-10-10). CarlaAEBEnv wires them in as an opt-in mode in step 4b;
+Pure (no CARLA) pieces of the steering RL environment (Phase 2,
+2026-10-10). CarlaAEBEnv wires them in as an opt-in mode;
 the default braking-only mode does not use this file.
 
 Design (Phase 2):
@@ -14,8 +14,8 @@ Design (Phase 2):
                "lock_at_onset": the ROUTE is decided once, at the first tick
                after the hazard starts, and frozen: both the passage and the
                lateral target stay fixed for the rest of the episode. Only
-               the route is locked; braking stays per tick (decision 6).
-  Observation  last semester's 6 values plus 8 steering values.
+               the route is locked; braking stays per tick.
+  Observation  the braking-only study's 6 values plus 8 steering values.
   Reward       ordered by weight, most important first:
                  1. no contact with the pedestrian
                  2. if contact, the lower the impact speed the better
@@ -214,7 +214,7 @@ PASS_BEHIND_SPEED_MPS = 0.3  # sideways speed below this counts as standing
 
 
 def pass_behind_u(observation: Sequence[float]) -> float:
-    """Week 7 scripted replanner (run per_tick, it re-decides as the
+    """Scripted replanner (run per_tick, it re-decides as the
     pedestrian changes): pass BEHIND the pedestrian with right-only steering.
     In order: already right of where they will be -> u = 1 (never cut back
     across them); walking left -> u = 1 if they will reach the car's path
@@ -239,7 +239,7 @@ def pass_behind_u(observation: Sequence[float]) -> float:
 
 
 def wider_side_u(observation: Sequence[float]) -> float:
-    """Week 8 rule baseline (run with full brake, per_tick): swerve fully to
+    """Rule baseline (run with full brake, per_tick): swerve fully to
     the side where the passage has more room (left on a tie), or stay in the
     lane if it has no room on either side. Reads only what the policy sees."""
     left = -observation[STATE_DIM + STEERING_STATE_NAMES.index("passage_left_edge_norm")]
@@ -255,7 +255,7 @@ BRAKE_FIRST_MARGIN_M = 0.5
 
 
 def brake_alone_stops(observation: Sequence[float]) -> bool:
-    """Week 8 brake-first rule (Quentin, 2026-11-01: brake when there is room to stop, swerve only when
+    """Brake-first rule (2026-11-01: brake when there is room to stop, swerve only when
     braking cannot work): True while full braking alone stops the car's front before the pedestrian's line,
     from the speed and line distance the policy sees. ponytail: one deceleration for every speed and road;
     measured at 13-16 m/s on dry roads only."""
@@ -276,7 +276,7 @@ class SteeringRewardConfig:
     two policies can only be compared if they were trained on the same one)."""
 
     w_contact: float = 300.0
-    # One-time penalty for touching the pedestrian (same size as last semester's).
+    # One-time penalty for touching the pedestrian (same size as in the braking-only study).
     w_contact_per_mps: float = 15.0
     # Added per m/s of impact speed: a 20 m/s hit costs 600, a 5 m/s hit 375.
     w_off_road_per_s: float = 25.0
@@ -288,11 +288,11 @@ class SteeringRewardConfig:
     # min clearance / enough_clearance_m and capped at 1. Only paid if the car
     # never left the road, so road-keeping outranks clearance.
     enough_clearance_m: float = 1.0
-    # Quentin, 2026-10-12 (was 0.5 m): about the US 3-ft (0.91 m) minimum for
+    # 2026-10-12 (was 0.5 m): about the US 3-ft (0.91 m) minimum for
     # passing a cyclist.
     w_jerk: float = W_JERK
     w_smooth_brake: float = W_SMOOTH_ACTION
-    # The two comfort terms last semester's reward already had, same weights.
+    # The two comfort terms the braking-only reward already had, same weights.
     w_lateral_accel: float = 0.1
     # Per m/s^2 of lateral acceleration per second, after onset: makes a
     # gentler swerve preferable when two swerves are equally safe.
@@ -306,7 +306,7 @@ class SteeringRewardConfig:
     pedestrian_contact_free: bool = True
     # 2026-10-23: a contact the PEDESTRIAN causes (car at rest, pedestrian moving: contact_is_pedestrians)
     # is neither penalized nor episode-ending, matching encounter protocol v4. Before, it cost -300
-    # although the evaluation does not count it (Option B investigation).
+    # although the evaluation does not count it (contact-cause investigation).
 
     def __post_init__(self):
         if self.enough_clearance_m <= 0.0:

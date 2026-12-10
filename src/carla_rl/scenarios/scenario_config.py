@@ -90,7 +90,7 @@ class ScenarioConfig:
     # motion step. Separate from walker_startup_s. Usually 0.
 
     walker_script: Optional[list] = None
-    # Week 7: phases that change the pedestrian's behavior after onset
+    # Phases that change the pedestrian's behavior after onset
     # (scenarios/walker_behavior.py: walk / wait, turn back, start late). The walker
     # starts at walker_side's crossing start (walker_cross "far" or "near"
     # only sets that start). None = the plain crossing above, unchanged.

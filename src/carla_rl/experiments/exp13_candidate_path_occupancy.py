@@ -1,10 +1,10 @@
 """experiments/exp13_candidate_path_occupancy.py
 
-Week 3, Workstream 1.2: live validation of the candidate-path
+Live validation of the candidate-path
 vehicle-occupancy check (sim/vehicle_occupancy.py), wired into lane_follow_step()
 behind commanded_path_occupancy / transition_path_occupancy telemetry.
 
-Per the Week 3 plan, this validates the four required fixed cases:
+This validates four fixed cases:
     1. No adjacent vehicle -- both corridors should read "clear".
     2. An actor clearly inside the candidate (commanded) path -- should
        read "occupied".
@@ -12,8 +12,7 @@ Per the Week 3 plan, this validates the four required fixed cases:
     4. A deliberately unavailable side -- should read "unknown", never
        silently promoted to "clear".
 
-Cases 1-3 are run for BOTH left and right scripted evasive directions
-(matching the plan's "fixed left/right cases" wording); case 4 is
+Cases 1-3 are run for BOTH left and right scripted evasive directions; case 4 is
 demonstrated once, live, using the same real actor-gathering path
 (vehicle_occupancy.gather_occupancy_actors against the live CARLA world)
 combined with a deliberately withheld corridor, so the live integration
@@ -46,7 +45,7 @@ CLEARLY_INSIDE_EXTRA_M = 0.0  # spawn AT the candidate offset -- clearly inside
 # this constant was corrected.
 #
 # A second live probe found the LEFT side of this route stretch has a
-# physical obstruction (consistent with the guardrail found in the Week 3
+# physical obstruction (consistent with the guardrail found in the
 # rollover substudy, test11): total offset -7.5m failed to spawn at all
 # (try_spawn_actor returned None), while -7.0m spawned cleanly. 5.5m extra
 # (total 7.0m from route center) clears the ~4.10m occupancy threshold

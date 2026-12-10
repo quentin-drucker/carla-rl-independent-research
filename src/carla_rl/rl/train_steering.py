@@ -1,16 +1,15 @@
 """rl/train_steering.py
 
-Train a SAC steering policy in CarlaAEBEnv's steering mode (Phase 2, Week 5
-plan step 5). One run trains ONE commitment version; run it once with
+Train a SAC steering policy in CarlaAEBEnv's steering mode (Phase 2). One run trains ONE commitment version; run it once with
 --commit lock_at_onset and once with --commit per_tick to compare them.
 
 Training scenarios (Phase 2): the test26
 stationary pedestrian (steer_brake_baseline.baseline_scenario_config) with
 speed uniform in 30-50 mph and onset TTC uniform in 0.3-1.5 s, sampled per
-episode from a seeded generator. Week 7: --walker samples uniformly from
+episode from a seeded generator. --walker samples uniformly from
 the given pedestrian cases (e.g. the dynamic pair right_cross /
 right_turn_back), with --ttc-range, --lock-delay-s and --road-right-limit-m;
-the defaults reproduce the Week 5 setup.
+the defaults reproduce the first steering setup.
 
 The approach to the pedestrian is fast-forwarded: the environment ignores
 the policy before onset, so those ticks are stepped inside reset() with a
@@ -103,15 +102,15 @@ def _parse_args(argv=None):
                    "and road edges without the pedestrian's zone (CarlaAEBEnv raw_inputs; scenarios/run_circuit.py follows "
                    "the manifest)")
     p.add_argument("--steer-rate-limit", type=float, metavar="PER_S",
-                   help="realism (Week 11): max change of the applied steer per second (CarlaAEBEnv "
+                   help="realism: max change of the applied steer per second (CarlaAEBEnv "
                    "steer_rate_limit_per_s; saved in the manifest, scenarios/run_circuit.py follows it); default: no limit")
     p.add_argument("--max-brake", type=float,
-                   help="realism (Week 11): brake cap in hazard mode, e.g. 0.75 (saved in the manifest); default: none")
+                   help="realism: brake cap in hazard mode, e.g. 0.75 (saved in the manifest); default: none")
     p.add_argument("--max-steer-angle", type=float, metavar="DEG",
-                   help="realistic car (Week 11): full lock of the front wheels in degrees (CARLA: ~70); saved in "
+                   help="realistic car: full lock of the front wheels in degrees (CARLA: ~70); saved in "
                    "the manifest; default: CARLA's")
     p.add_argument("--tire-friction", type=float,
-                   help="realistic car (Week 11): tire grip of every wheel (CARLA wheel tire_friction); saved in the "
+                   help="realistic car: tire grip of every wheel (CARLA wheel tire_friction); saved in the "
                    "manifest; default: CARLA's")
     p.add_argument("--resume", metavar="RUN_DIR", help="continue a run from its latest checkpoint")
     p.add_argument("--port", type=int, default=2000, help="CARLA RPC port (a second server runs a second job)")
@@ -248,7 +247,7 @@ class RotateMaps(gymnasium.Wrapper):
 
 def sample_scenario(rng, *, walkers=("stationary",), ttc_range=TTC_RANGE_S, walker_speed_mps=None,
                     walker_change_s=None, encounter_distance_m=None):
-    """One training scenario. With the defaults this draws exactly what Week 5 drew
+    """One training scenario. With the defaults this draws exactly what the first steering runs drew
     (mph, then TTC), so old seeds reproduce; a walker is drawn only if there is a choice."""
     from carla_rl.control.steer_brake_baseline import baseline_scenario_config
 
@@ -439,9 +438,9 @@ def main(argv=None):
     def make_env(timesteps_done):
         # Reseeding from the step count makes a resumed run deterministic too, though not
         # identical to an uninterrupted one.
-        # .get(): Week 5 manifests predate these keys and mean the stationary defaults.
+        # .get(): the first steering manifests predate these keys and mean the stationary defaults.
         circuit, maps = {}, manifest.get("circuit_map") or []
-        maps = [maps] if isinstance(maps, str) else maps  # Week 8 manifests hold one town as a string
+        maps = [maps] if isinstance(maps, str) else maps  # early circuit manifests hold one town as a string
         if maps:
             spot_rng = random.Random(seed * 7919 + timesteps_done)
             builders = {m: circuit_spot_builder(spot_rng, left_lane_share=manifest.get("left_lane_share", 0.0))

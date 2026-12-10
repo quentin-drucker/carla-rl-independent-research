@@ -1,6 +1,5 @@
 """
 test---lane_follow_waypoints_Town03_Opt.py
-Quentin
 
 Goal:
 - baseline lane following (no autopilot)
@@ -9,7 +8,7 @@ Goal:
 - compute steering each tick so car stays on lane center
 
 Why:
-- this will serve to be my stable baseline before adding sensors + rare hazards (for my research direction)
+- a stable baseline before adding sensors and rare hazards
 
 Script overview/description:
 It spawns a car in a chosen CARLA map, then every tick it picks a lane-center waypoint ahead 
@@ -109,7 +108,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain, target_speed_mps, 
     next_list = wp.next(lookahead_m)
     
     if not next_list:
-        # end of road / weird edge case, just brake so it doesn't fly off
+        # end of road / edge case, just brake so it doesn't fly off
         vehicle.apply_control(carla.VehicleControl(throttle=0.0, steer=0.0, brake=1.0))
         # Print the error for debug:
         print("lane_follow_step: no next waypoint found ahead!")
@@ -156,7 +155,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain, target_speed_mps, 
     target_angle = math.atan2(dy, dx)
 
     # Heading error = desired direction - current direction.
-    # wrap_to_pi makes sure the error is the smallest-turn direction (no weird 358° turns and such).
+    # wrap_to_pi makes sure the error is the smallest-turn direction (no 358° turns).
     heading_error = wrap_to_pi(target_angle - yaw_rad)
 
     # Convert heading error into a steering command.
@@ -227,7 +226,7 @@ def main():
                                  # smaller = twitchy but tighter -> (I started with 12 but that felt too far from testing)
     STEER_GAIN = 1.5             # steering aggressiveness
     
-    TARGET_MPH = 60                          #  desired speed in mph (easy to conceptualize) ---> ~35 mph is the fastest it can go without losing control with my current set up.
+    TARGET_MPH = 60                          #  desired speed in mph (easy to conceptualize) ---> ~35 mph is the fastest it can go without losing control with the current setup.
     TARGET_SPEED_MPS = TARGET_MPH * 0.44704  #  convert mph -> m/s (CARLA uses m/s)
 
 
@@ -480,7 +479,7 @@ def main():
             vehicle.destroy()
 
         # restore world settings back to normal async mode
-        # (CARLA gets weird if you leave sync on and then run other scripts)
+        # (CARLA misbehaves for later scripts if synchronous mode is left on)
         settings = world.get_settings()
         settings.synchronous_mode = False
         settings.fixed_delta_seconds = None

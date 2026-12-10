@@ -186,7 +186,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
     target_angle = math.atan2(dy, dx)
 
     # Heading error = desired direction - current direction.
-    # wrap_to_pi makes sure the error is the smallest-turn direction (no weird 358° turns and such).
+    # wrap_to_pi makes sure the error is the smallest-turn direction (no 358° turns).
     heading_error = wrap_to_pi(target_angle - yaw_rad)
 
     # Convert heading error into a steering command.
@@ -263,7 +263,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
     # - if we stop due to hazard, we hold position without jitter
     # - once hazard clears, smoothly transition back to cruise
     #
-    # NOTE: we keep your existing braking math (trigger distance, brake_target, ramp smoothing)
+    # NOTE: we keep the existing braking math (trigger distance, brake_target, ramp smoothing)
     # exactly the same, but we decide who "owns" the throttle/brake using a simple mode variable.
 
     # Always compute these so telemetry return stays consistent:
@@ -566,7 +566,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
         # If hazard is active, throttle is fully suppressed (no fighting)
         throttle_cmd = 0.0
 
-        # Apply ramped brake (your same ramp logic)
+        # Apply ramped brake (same ramp logic)
         speed_state["brake_prev"] = b_new
         brake_cmd = b_new
         
@@ -603,7 +603,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
 
         throttle_cmd = 0.0
 
-        # Ramp brake down toward 0 using your ramp_down_per_s
+        # Ramp brake down toward 0 using ramp_down_per_s
         b_prev = speed_state.get("brake_prev", 0.0)
         b_new = max(0.0, b_prev - ramp_down_per_s * fixed_dt)
         speed_state["brake_prev"] = b_new
@@ -649,7 +649,7 @@ def lane_follow_step(world, vehicle, lookahead_m, steer_gain,
         # Actual commands applied this tick (for terminal dashboard logging):
         "throttle_cmd": throttle_cmd,
         "brake_cmd": brake_cmd,
-        "brake_prev_state": b_new,  # ramped brake state (this is what you were tuning)
+        "brake_prev_state": b_new,  # ramped brake state (the tuned quantity)
 
         "cone_yaw_deg": cone_yaw_deg,       # current yaw/rotation of the hazard detection cone based on steering (steering-aware hazard detection)
         "cone_half_angle_deg": cone_half,   # current half-angle of the hazard detection cone (steering-aware hazard detection)

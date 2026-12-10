@@ -1,6 +1,5 @@
 """
 carla_aeb_env.py
-Quentin | Junior Spring Research, 2026.
 
 =============================================================================
 GYMNASIUM ENVIRONMENT WRAPPER — AEB Braking Controller

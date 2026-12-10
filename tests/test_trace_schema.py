@@ -139,7 +139,7 @@ class PhysicsRunManifestSerializationTests(unittest.TestCase):
         self.assertEqual(loaded.test_family, "braking")
 
     def test_legacy_manifest_without_backend_reads_as_unrecorded(self):
-        # Every pre-Week-4 manifest lacks physics_backend; it must load as
+        # Every manifest older than the field lacks physics_backend; it must load as
         # None ("not recorded"), never be defaulted to a backend name.
         d = self._make_manifest().to_dict()
         del d["physics_backend"]

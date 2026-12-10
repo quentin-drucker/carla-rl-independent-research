@@ -6,10 +6,10 @@ use_swept_path_clearance_override=True.
 
 This is the follow-up to test17's second finding: original-lane braking
 never looked at the ego's own actual position, so a correctly-swerved-
-around pedestrian still forced a full stop. Quentin asked for the LiDAR
-corridor itself to "move with" the ego -- that specific mechanism is the
-already-flagged, twice-reverted Non-goal. This tests a DIFFERENT mechanism
-for the same category of change (explicit sign-off obtained 2026-09-27):
+around pedestrian still forced a full stop. Making the LiDAR
+corridor itself "move with" the ego is the mechanism already tried and
+reverted twice. This tests a DIFFERENT mechanism
+for the same category of change (2026-09-27):
 a single ego-rooted swept path with additive LiDAR hazard detection plus a
 ground-truth pedestrian-clearance gate for this controlled scenario, not a
 tick-to-tick swap between original and transition corridor owners.

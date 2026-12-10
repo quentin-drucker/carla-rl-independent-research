@@ -1,6 +1,5 @@
 """
 helper-map_spawnpoint_explorer.py
-Quentin
 
 Purpose of this helper script:
 - Print all maps available in this CARLA build.

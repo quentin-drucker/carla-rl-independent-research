@@ -1,6 +1,6 @@
 """scenarios/run_circuit.py
 
-City circuit (Week 8, 2026-10-25): the ego drives laps of a loop route in a
+City circuit (2026-10-25): the ego drives laps of a loop route in a
 CARLA town; pedestrians appear at random points ahead of it, several per lap.
 Each one is an encounter handled by the policy (or a scripted action) plus
 merge-back (control/merge_back.py), after which the car keeps driving to the next.

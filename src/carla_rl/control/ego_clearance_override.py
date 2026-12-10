@@ -5,8 +5,8 @@ A geometric, ego-position-based override for original-lane braking authority.
 Background: test17 (2026-09-27) found that original-lane braking never looks
 at where the ego ACTUALLY is -- only whether the original lane was ever
 occupied -- so a correctly-swerved-around pedestrian still forces a full
-stop. Quentin asked to fix this by having "the corridor move with the ego,"
-which is literally the twice-reverted, flagged Non-goal (letting steering
+stop. The direct fix, having "the corridor move with the ego," is the
+approach already tried and reverted twice (letting steering
 suppress original-lane braking via a corridor-reading swap). This module is
 a DIFFERENT mechanism for the same category of change: instead of trusting a
 second LiDAR corridor's reading (the thing that failed twice -- false
@@ -14,7 +14,7 @@ clearance from sparse returns, then governing-source chatter), it computes
 the straight-line, ANY-direction distance between the ego's OWN current
 position and the pedestrian's OWN current position, both ground truth, live
 every tick. It is still a real reduction of original-lane braking authority
-and carries the same risk category -- built only after explicit sign-off.
+and carries the same risk category, so it stays opt-in.
 
 STATUS (2026-09-27): experimental, NOT validated -- do not treat any variant
 below as a working fix. Three live-tested iterations so far, in order:

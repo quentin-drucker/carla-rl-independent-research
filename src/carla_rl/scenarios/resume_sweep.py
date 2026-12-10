@@ -1,6 +1,5 @@
 """
 scenarios/resume_sweep.py
-Quentin | Junior Spring Research, 2026.
 
 Resumes a partially-completed sweep by re-running only the rows whose
 error column contains "CRASHED". Reads the existing sweep_summary.csv,

@@ -1,6 +1,6 @@
 """figures/final_figures.py
 
-The final deck's results charts (Week 12), in the deck's style (navy panel, blue = learned policy, amber = baseline
+The final results charts in the presentation style (navy panel, blue = learned policy, amber = baseline
 rule, greys = brake only). Reads the held-out table analysis/final_results.py writes, plus the development-set table
 figures/circuit_figures.py writes (only for the development vs new encounters chart):
     analysis/final_results.py -> artifacts/runs/circuit/w12_heldout/final_encounters.csv

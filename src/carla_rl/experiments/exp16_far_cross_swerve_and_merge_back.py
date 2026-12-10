@@ -1,7 +1,7 @@
 """experiments/exp16_far_cross_swerve_and_merge_back.py
 
 WARNING (2026-09-27): this script's ORIGINAL config (peak_offset_m=1.5)
-produces a REAL COLLISION -- confirmed live by Quentin (visually, the
+produces a REAL COLLISION -- confirmed visually in the live run (the
 pedestrian's geometry glitches/gets shoved) and independently by
 geometry/pedestrian_contact.py's ground-truth geometric check (a sustained 0.5s
 contact window). CARLA's own collision sensor did NOT report it
@@ -15,8 +15,8 @@ against the recorded trace, exactly as this investigation had to.
 Original intent (still not achieved as of 2026-09-27): demonstrate a full
 swerve-avoid-and-merge-back cycle using ONLY already-validated, unmodified
 code -- no changes to braking authority, hazard governance, or any
-safety-relevant control logic. That non-goal (see the Week 3 plan's "Two
-attempts... reverted" history) is still respected -- nothing here touches
+safety-relevant control logic. That constraint (two earlier attempts at changing it were
+reverted) is still respected -- nothing here touches
 braking authority. The actual problem found instead: the original-lane
 hazard corridor only watches a band +/-1.4m from route centerline, but
 this walker_cross="far" pedestrian ends up at +2.55m -- well outside it.

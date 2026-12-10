@@ -25,9 +25,9 @@ to generate a different fixed set (e.g. for a second validation batch).
 !! WARNING (2026-10-04, Phase 1): do not report this script's outcome labels.
    It infers "full_stop" from any non-collision termination (a far-cross
    pedestrian clearing the road counts as a stop), relies on CARLA's collision
-   sensor (which missed every pedestrian contact in the Week 4 baseline), uses
+   sensor (which missed every pedestrian contact in the test26 baseline), uses
    per-episode windows, and saves no trace or provenance. Kept unchanged only
-   to reproduce last semester's pipeline. For any reported number use
+   to reproduce the spring 2026 pipeline. For any reported number use
    rl/eval_encounters.py (common encounter protocol).
 """
 

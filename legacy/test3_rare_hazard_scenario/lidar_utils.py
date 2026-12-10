@@ -273,13 +273,13 @@ def draw_hazard_capped_cone(world, lidar_actor, *, cone_yaw_deg, cone_half_angle
     right_end = to_world(length_m, +max_lateral_m)
 
     # Draw:
-    col = carla.Color(80, 120, 160)  # same muted blue-gray as your cone
+    col = carla.Color(80, 120, 160)  # same muted blue-gray as the cone
     world.debug.draw_line(origin, left_cap,  thickness=0.04, color=col, life_time=life_time)
     world.debug.draw_line(origin, right_cap, thickness=0.04, color=col, life_time=life_time)
     world.debug.draw_line(left_cap, left_end,  thickness=0.04, color=col, life_time=life_time)
     world.debug.draw_line(right_cap, right_end, thickness=0.04, color=col, life_time=life_time)
 
-    # Centerline (optional, but matches your existing cone draw style)
+    # Centerline (optional, but matches the cone draw style)
     center_end = to_world(length_m, 0.0)
     world.debug.draw_line(origin, center_end, thickness=0.02, color=col, life_time=life_time)
 
@@ -342,7 +342,7 @@ def lidar_min_distance_in_lane_noodle(
     - Keep points that:
         (A) are within a lateral half-width of the polyline in XY, AND
         (B) are within [x_min_m, max_dist_m] along the polyline distance from the ego waypoint, AND
-        (C) within z_min..z_max in sensor-local coordinates (same as your old filter).
+        (C) within z_min..z_max in sensor-local coordinates (same as the earlier filter).
     - Return the minimum Euclidean distance from the LiDAR origin to any kept point (world space).
 
     This fixes curve false-positives because "ahead" is defined by the lane centerline,
@@ -394,7 +394,7 @@ def lidar_min_distance_in_lane_noodle(
 
     # --- evaluate LiDAR points ---
     for p in lidar_data:
-        # Keep your SAME vertical filtering in sensor frame (cheap + avoids overhead)
+        # Same vertical filtering in sensor frame (cheap + avoids overhead)
         z = p.point.z
         if z < z_min or z > z_max:
             continue

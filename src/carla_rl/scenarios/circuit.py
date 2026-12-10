@@ -115,8 +115,9 @@ def place_hazards(route_s: Sequence[float], ok: Sequence[bool], *, n: int, min_g
     return sorted(chosen)
 
 
-def sample_hazard(rng: random.Random) -> dict:
-    return {"walker": rng.choice(WALKERS), "ttc_s": rng.uniform(*TTC_RANGE_S)}
+def sample_hazard(rng: random.Random, ttc_range=TTC_RANGE_S) -> dict:
+    # one uniform draw for any range: a plan seed keeps its spots and walkers, only the warning changes
+    return {"walker": rng.choice(WALKERS), "ttc_s": rng.uniform(*ttc_range)}
 
 
 def curve_speed_limit_mps(route_s: Sequence[float], route_yaws_deg: Sequence[float], i_now: int, *,

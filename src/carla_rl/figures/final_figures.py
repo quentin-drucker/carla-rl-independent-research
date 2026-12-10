@@ -5,6 +5,8 @@ rule, greys = brake only). Reads the held-out table analysis/final_results.py wr
 figures/circuit_figures.py writes (only for the development vs new encounters chart):
     analysis/final_results.py -> artifacts/runs/circuit/w12_heldout/final_encounters.csv
     figures/circuit_figures.py  -> artifacts/figures/circuit_results.csv
+The longer-warning chart also reads the supplementary check's table (same encounters, 2.25-3.2 s of warning):
+    analysis/final_results.py --run-dir ... -> artifacts/runs/circuit/w13_longer_warning/final_encounters.csv
 
 Usage (from the repo root): python -m carla_rl.figures.final_figures
 Output: artifacts/figures/deck/final_*.png
@@ -20,15 +22,16 @@ from carla_rl.figures.deck_figures import (AMBER, BLUE, DEEP, FIGURE, GRID, INK,
 from carla_rl.paths import RUNS_DIR
 
 TABLE = RUNS_DIR / "circuit" / "w12_heldout" / "final_encounters.csv"
+LONGER_TABLE = RUNS_DIR / "circuit" / "w13_longer_warning" / "final_encounters.csv"
 SEEDS = [f"s{i}" for i in range(1, 8)]
 GREY, LIGHT = "#7E8EA3", "#C9D3DE"  # brake only, brake only at 100% brakes
-CAR = {"carla": "CARLA's default car", "real": "Realistic car"}
+CAR = {"carla": "CARLA’s default car", "real": "Realistic car"}
 
 
-def load():
+def load(table=TABLE):
     """{car: {driver: {(town, plan, hazard): row}}} (blocked-walker encounters are already left out)"""
     out = defaultdict(lambda: defaultdict(dict))
-    with open(TABLE, newline="") as f:
+    with open(table, newline="") as f:
         for r in csv.DictReader(f):
             out[r["car"]][r["driver"]][(r["town"], r["plan"], r["hazard"])] = r
     return out
@@ -121,6 +124,40 @@ def fig_two_cars(enc):
     save(fig, "final_two_cars.png")
 
 
+def fig_longer_warning(enc, longer):
+    """The same encounters with the original warning and with 2.25-3.2 s (supplementary check, seeds 1-3 only)."""
+    near, far = enc["real"], longer["real"]
+    assert near["rule"].keys() == far["rule"].keys()  # the same encounters, only the warning differs
+    seeds = sorted(k for k in far if k.startswith("s"))
+    fig, ax = new_fig(FIGURE)
+    label_dy = {"Learned policy": (-2.5, -1.5), "Baseline rule": (2.5, 0), "Brake only": (0, 4.0)}  # 36/38 and 99/98/91 overlap
+    for name, keys, color in [("Learned policy", seeds, BLUE), ("Baseline rule", ["rule"], AMBER), ("Brake only", ["brake"], GREY)]:
+        per = [[safe_pct(t[k].values()) for k in keys] for t in (near, far)]
+        m = [float(np.mean(v)) for v in per]
+        ax.plot([0, 1], m, color=color, lw=3, marker="o", ms=10, mec=PANEL, mew=2, zorder=3)
+        if len(keys) > 1:
+            for x, v in enumerate(per):
+                ax.scatter([x] * len(v), v, s=22, color=INK, edgecolor=PANEL, linewidth=1, zorder=4)
+        dl, dr = label_dy[name]
+        ax.text(-0.07, m[0] + dl, f"{m[0]:.0f}%", ha="right", va="center", fontsize=14, fontweight="bold", color=INK)
+        ax.text(1.07, m[1] + dr, f"{m[1]:.0f}%", ha="left", va="center", fontsize=14, fontweight="bold", color=INK)
+        ax.text(1.27, m[1] + dr, name, ha="left", va="center", fontsize=12.5, color=color)
+    ax.set_xlim(-0.35, 1.75)
+    ax.set_ylim(0, 105)
+    ax.set_xticks([0, 1], ["0.6–1.5 s warning\n(about 9–24 m ahead)", "2.25–3.2 s warning\n(about 35–50 m ahead)"],
+                  fontsize=13, color=INK)
+    ax.set_yticks(range(0, 101, 20), [f"{v}%" for v in range(0, 101, 20)], fontsize=11, color=MUTED)
+    ax.grid(axis="y", color=GRID, lw=0.9, zorder=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.tick_params(length=0)
+    title(fig, f"% of the same {len(far['rule'])} new encounters handled safely, by warning (realistic car)")
+    legend_line(fig, [(BLUE, f"learned policy (line = mean of {len(seeds)} seeds, dots = seeds)"), (AMBER, "baseline rule"),
+                      (GREY, "brake only")], y=0.885)
+    fig.subplots_adjust(left=0.10, right=0.97, top=0.82, bottom=0.13)
+    save(fig, "final_longer_warning.png")
+
+
 def fig_warning(enc):
     d = enc["real"]
     ttc = sorted(float(r["ttc_s"]) for r in d["rule"].values())
@@ -202,6 +239,8 @@ def main():
     fig_safety(enc)
     fig_dev_vs_new(enc, load_results())
     fig_two_cars(enc)
+    if LONGER_TABLE.exists():
+        fig_longer_warning(enc, load(LONGER_TABLE))
     learned, rule, brake, cuts = fig_warning(enc)
     print(f"[final] warning bins {cuts}: learned {np.round(learned, 1)} rule {np.round(rule, 1)} brake {np.round(brake, 1)}")
     for k, (s, r) in fig_comfort(enc).items():

@@ -178,3 +178,8 @@ name.
 | exp24–25 | Is CARLA's built-in Chrono physics usable? (No: a braked car does not hold still) |
 | exp26 | Deterministic steer-plus-brake baseline: how much does steering help? |
 | exp27 | Re-scoring the spring braking profiles under the common encounter protocol |
+
+## License
+
+The code, trained models and data in this repository are released under the [MIT License](LICENSE).
+The paper ([docs/paper.pdf](docs/paper.pdf)) is © 2026 Quentin Drucker, all rights reserved.

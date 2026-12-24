@@ -181,5 +181,12 @@ name.
 
 ## License
 
-The code, trained models and data in this repository are released under the [MIT License](LICENSE).
+The code, trained models and data in this repository are © 2026 Quentin Drucker, released under
+[Creative Commons Attribution-NonCommercial 4.0](LICENSE) (CC BY-NC 4.0). In short:
+
+- You may download, use, change and share them for free, for noncommercial purposes.
+- You must credit Quentin Drucker, link to this repository and the license, and say if you changed
+  anything. For academic work, cite [CITATION.cff](CITATION.cff).
+- Commercial use needs my written permission first.
+
 The paper ([docs/paper.pdf](docs/paper.pdf)) is © 2026 Quentin Drucker, all rights reserved.

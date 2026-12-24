@@ -8,7 +8,7 @@ authors:
     affiliation: Connecticut College
 version: 1.0.0
 date-released: 2026-12-09
-license: MIT
+license: CC-BY-NC-4.0
 repository-code: "https://github.com/quentin-drucker/carla-rl-independent-research"
 abstract: >-
   A parameterized CARLA framework that stages rare pedestrian hazards along city circuits and scores any
